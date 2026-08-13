@@ -33,7 +33,7 @@ export const MovieDetailScreen: React.FC = () => {
 
   const openSeatMapping = useCallback(
     () =>
-      navigation.navigate('SeatMapping', {
+      navigation.navigate('Showtime', {
         movieId,
         title: detail.data?.title ?? title,
         releaseDate: detail.data?.release_date,
@@ -73,6 +73,7 @@ export const MovieDetailScreen: React.FC = () => {
         <MovieHero
           title={movie.title}
           backdropPath={backdrop}
+          logoPath={images.data?.logo}
           releaseDate={movie.release_date}
           onBack={navigation.goBack}
           onGetTickets={openSeatMapping}
@@ -100,7 +101,8 @@ export const MovieDetailScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  content: {paddingBottom: spacing.xxxl, backgroundColor: colors.background},
+  // The lower half is white in the design, not the app canvas grey.
+  content: {paddingBottom: spacing.xxxl, backgroundColor: colors.headerBackground},
   section: {paddingHorizontal: spacing.xl, paddingTop: spacing.xl},
   overview: {marginTop: spacing.md, lineHeight: 22, color: colors.textMuted},
   meta: {marginTop: spacing.md},

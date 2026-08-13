@@ -11,7 +11,8 @@ export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList>;
   MovieDetail: {movieId: number; title: string};
   Search: undefined;
-  SeatMapping: {movieId: number; title: string; releaseDate?: string};
+  Showtime: {movieId: number; title: string; releaseDate?: string};
+  SeatMapping: {title: string; isoDate: string; time: string; hall: string};
   Trailer: {videoKey: string; title: string};
 };
 

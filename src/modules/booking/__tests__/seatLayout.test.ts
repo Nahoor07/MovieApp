@@ -1,7 +1,7 @@
 import {
   buildSeatLayout,
   REGULAR_PRICE,
-  SEAT_COLUMNS,
+  SEATS_PER_ROW,
   VIP_PRICE,
 } from '../data/seatLayout';
 
@@ -9,7 +9,7 @@ describe('seat layout', () => {
   const seats = buildSeatLayout();
 
   it('builds a full grid', () => {
-    expect(seats).toHaveLength(SEAT_COLUMNS * 10);
+    expect(seats).toHaveLength(SEATS_PER_ROW * 10);
   });
 
   it('prices vip and regular seats differently', () => {
@@ -22,5 +22,11 @@ describe('seat layout', () => {
 
   it('marks some seats unavailable', () => {
     expect(seats.some(seat => seat.status === 'unavailable')).toBe(true);
+  });
+
+  it('is deterministic across builds', () => {
+    expect(buildSeatLayout().map(s => s.status)).toEqual(
+      seats.map(s => s.status),
+    );
   });
 });

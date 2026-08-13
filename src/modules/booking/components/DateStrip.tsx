@@ -1,7 +1,7 @@
 import React from 'react';
-import {ScrollView, StyleSheet} from 'react-native';
-import {Chip} from '@shared/components';
-import {colors, spacing} from '@theme';
+import {Pressable, ScrollView, StyleSheet} from 'react-native';
+import {AppText} from '@shared/components';
+import {colors, radius, spacing} from '@theme';
 import type {ShowDate} from '../types';
 
 type Props = {
@@ -18,15 +18,18 @@ export const DateStrip: React.FC<Props> = ({dates, selectedId, onSelect}) => (
     {dates.map(date => {
       const selected = date.id === selectedId;
       return (
-        <Chip
+        <Pressable
           key={date.id}
-          label={date.label}
-          selected={selected}
+          accessibilityRole="button"
+          accessibilityState={{selected}}
           onPress={() => onSelect(date.id)}
-          backgroundColor={selected ? colors.primary : colors.surface}
-          textColor={selected ? colors.textInverse : colors.textPrimary}
-          style={styles.chip}
-        />
+          style={[styles.chip, selected ? styles.selected : styles.unselected]}>
+          <AppText
+            variant="label"
+            color={selected ? colors.textInverse : colors.textPrimary}>
+            {date.label}
+          </AppText>
+        </Pressable>
       );
     })}
   </ScrollView>
@@ -34,5 +37,19 @@ export const DateStrip: React.FC<Props> = ({dates, selectedId, onSelect}) => (
 
 const styles = StyleSheet.create({
   container: {paddingHorizontal: spacing.xl, paddingVertical: spacing.md},
-  chip: {marginRight: spacing.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm},
+  chip: {
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderRadius: radius.md,
+    marginRight: spacing.md,
+  },
+  unselected: {backgroundColor: colors.surface},
+  selected: {
+    backgroundColor: colors.primary,
+    shadowColor: colors.primary,
+    shadowOpacity: 0.45,
+    shadowRadius: 10,
+    shadowOffset: {width: 0, height: 4},
+    elevation: 4,
+  },
 });

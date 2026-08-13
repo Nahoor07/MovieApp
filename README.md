@@ -9,10 +9,14 @@ seats in a cinema hall.
 | Screen | What it does |
 | --- | --- |
 | **Watch (Movie List)** | `GET /movie/upcoming` — infinite-scrolling list of upcoming movies with pull-to-refresh |
-| **Movie Detail** | `GET /movie/{id}` + `GET /movie/{id}/images` — hero artwork, genres, overview, "Get Tickets" and "Watch Trailer" |
+| **Movie Detail** | `GET /movie/{id}` + `GET /movie/{id}/images` — backdrop hero with the movie's **logo artwork**, genres, overview, "Get Tickets" and "Watch Trailer" |
 | **Trailer Player** | `GET /movie/{id}/videos` — full-screen YouTube player, autoplays, closes itself when the trailer ends, dismissible with **Done** |
-| **Search** | `GET /search/movie` — debounced search with genre labels on each result |
-| **Seat Mapping** | UI only — date strip, showtimes, seat grid with VIP/regular/unavailable states, live total |
+| **Search** | `GET /search/movie` — three states matching the design: category grid when idle, "Top Results" while typing, "N Results Found" once submitted |
+| **Showtime** | UI only — date strip and horizontally scrolling showtime cards, each with a miniature hall preview |
+| **Seat Mapping** | UI only — hall map with aisles and row numbers, zoom controls, seat legend, per-seat chips and a live total |
+
+The search landing grid borrows a popular movie's backdrop per genre
+(`GET /discover/movie`) because TMDb genres carry no artwork of their own.
 
 ## Getting started
 
@@ -90,7 +94,10 @@ src/
 - **Path aliases** (`@modules`, `@shared`, `@theme`, …) configured in both
   `babel.config.js` and `tsconfig.json` — no `../../../` imports.
 - **Design tokens** in `src/theme` rather than inline hex values, so restyling
-  is a one-file change.
+  is a one-file change. **Poppins** (Regular/Medium/SemiBold/Bold) ships in
+  `src/assets/fonts` and is linked to both platforms via `react-native.config.js`
+  — type styles reference `fontFamily`, never `fontWeight`, since RN needs the
+  concrete family name to pick the right cut.
 - **Trailer selection** prefers an official YouTube trailer, then any trailer,
   then a teaser — TMDb video lists are inconsistent
   ([useMovieTrailer.ts](src/modules/movies/hooks/useMovieTrailer.ts)).
@@ -99,10 +106,11 @@ src/
 
 ## Notes and scope
 
-- The Figma file was not accessible to this account, so spacing and the exact
-  palette are approximated from the design's published screens. Tokens are
-  centralized in [src/theme/colors.ts](src/theme/colors.ts) and
-  [src/theme/spacing.ts](src/theme/spacing.ts) if they need adjusting.
+- The Figma file itself is not readable by this account (the MCP integration
+  needs *edit* access), so the UI was built from exported screenshots of the
+  design. Tokens are centralized in [src/theme/colors.ts](src/theme/colors.ts),
+  [src/theme/spacing.ts](src/theme/spacing.ts), and
+  [src/theme/typography.ts](src/theme/typography.ts) if anything needs nudging.
 - Dashboard, Media Library, and More tabs render labelled placeholders — they
   are outside the assignment scope.
 - Checkout after seat selection is out of scope and shows a confirmation alert.

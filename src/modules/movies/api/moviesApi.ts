@@ -64,3 +64,20 @@ export const fetchGenres = async (): Promise<Genre[]> => {
   const {data} = await httpClient.get<{genres: Genre[]}>('/genre/movie/list');
   return data.genres;
 };
+
+/** GET /discover/movie — used to source artwork for the category tiles. */
+export const discoverByGenre = async (
+  genreId: number,
+): Promise<MovieSummary[]> => {
+  const {data} = await httpClient.get<PaginatedResponse<MovieSummary>>(
+    '/discover/movie',
+    {
+      params: {
+        with_genres: genreId,
+        sort_by: 'popularity.desc',
+        include_adult: false,
+      },
+    },
+  );
+  return data.results;
+};

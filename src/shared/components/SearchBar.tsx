@@ -1,11 +1,12 @@
 import React from 'react';
 import {Pressable, StyleSheet, TextInput, View} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {colors, radius, spacing} from '@theme';
+import {colors, fonts, radius, spacing} from '@theme';
 
 type Props = {
   value: string;
   onChangeText: (text: string) => void;
+  onSubmit?: () => void;
   onCancel?: () => void;
   placeholder?: string;
   autoFocus?: boolean;
@@ -14,15 +15,17 @@ type Props = {
 export const SearchBar: React.FC<Props> = ({
   value,
   onChangeText,
+  onSubmit,
   onCancel,
   placeholder = 'TV shows, movies and more',
   autoFocus = false,
 }) => (
   <View style={styles.container}>
-    <Icon name="search" size={18} color={colors.textPrimary} />
+    <Icon name="search" size={20} color={colors.textPrimary} />
     <TextInput
       value={value}
       onChangeText={onChangeText}
+      onSubmitEditing={onSubmit}
       placeholder={placeholder}
       placeholderTextColor={colors.textMuted}
       style={styles.input}
@@ -31,18 +34,16 @@ export const SearchBar: React.FC<Props> = ({
       returnKeyType="search"
       accessibilityLabel="Search movies"
     />
-    {value.length > 0 ? (
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Clear search"
-        onPress={() => {
-          onChangeText('');
-          onCancel?.();
-        }}
-        hitSlop={8}>
-        <Icon name="close-circle" size={18} color={colors.textMuted} />
-      </Pressable>
-    ) : null}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Clear search"
+      onPress={() => {
+        onChangeText('');
+        onCancel?.();
+      }}
+      hitSlop={10}>
+      <Icon name="close" size={20} color={colors.textPrimary} />
+    </Pressable>
   </View>
 );
 
@@ -53,12 +54,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: radius.pill,
     paddingHorizontal: spacing.lg,
-    height: 44,
+    height: 52,
   },
   input: {
     flex: 1,
-    marginLeft: spacing.sm,
-    fontSize: 14,
+    marginLeft: spacing.md,
+    fontFamily: fonts.regular,
+    fontSize: 15,
     color: colors.textPrimary,
     padding: 0,
   },

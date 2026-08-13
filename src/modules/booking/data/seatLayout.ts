@@ -4,30 +4,36 @@ export const REGULAR_PRICE = 50;
 export const VIP_PRICE = 150;
 
 const ROWS = 10;
-const COLUMNS = 12;
-/** Fixed so the mock hall looks identical on every render (UI-only screen). */
-const UNAVAILABLE_SEATS = new Set([
-  '2-3', '2-4', '3-7', '4-1', '4-2', '5-5', '5-6', '6-9',
-  '7-2', '7-11', '8-4', '8-5', '9-8', '10-6', '10-7',
-]);
-const VIP_ROWS = new Set([6, 7, 8]);
+/** Seat blocks separated by aisles, as in the design's hall map. */
+export const SEAT_GROUPS = [4, 14, 4];
+export const SEATS_PER_ROW = SEAT_GROUPS.reduce((sum, n) => sum + n, 0);
+/** The last row is the VIP block. */
+const VIP_ROWS = new Set([10]);
+
+/**
+ * Deterministic scatter of unavailable seats — a fixed pseudo-random pattern so
+ * the mock hall renders identically on every run.
+ */
+const isUnavailable = (row: number, column: number): boolean => {
+  const hash = (row * 7919 + column * 104729) % 100;
+  return hash < 38;
+};
 
 export const buildSeatLayout = (): Seat[] => {
   const seats: Seat[] = [];
 
   for (let row = 1; row <= ROWS; row++) {
-    for (let column = 1; column <= COLUMNS; column++) {
-      const id = `${row}-${column}`;
-      const isVip = VIP_ROWS.has(row);
+    const isVip = VIP_ROWS.has(row);
 
+    for (let column = 1; column <= SEATS_PER_ROW; column++) {
       seats.push({
-        id,
+        id: `${row}-${column}`,
         row,
         column,
-        status: UNAVAILABLE_SEATS.has(id)
-          ? 'unavailable'
-          : isVip
+        status: isVip
           ? 'vip'
+          : isUnavailable(row, column)
+          ? 'unavailable'
           : 'regular',
         price: isVip ? VIP_PRICE : REGULAR_PRICE,
       });
@@ -36,8 +42,6 @@ export const buildSeatLayout = (): Seat[] => {
 
   return seats;
 };
-
-export const SEAT_COLUMNS = COLUMNS;
 
 export const SHOW_DATES: ShowDate[] = [
   {id: 'd1', label: '5 Mar', isoDate: '2021-03-05'},

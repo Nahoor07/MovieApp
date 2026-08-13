@@ -1,16 +1,17 @@
 import React from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import {Image, Pressable, StyleSheet, View} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import LinearGradient from 'react-native-linear-gradient';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {AppText, Button, PosterImage} from '@shared/components';
 import {buildImageUrl} from '@shared/utils/image';
-import {formatLongDate} from '@shared/utils/date';
+import {formatReleaseLine} from '@shared/utils/date';
 import {colors, spacing} from '@theme';
 
 type Props = {
   title: string;
   backdropPath?: string | null;
+  logoPath?: string | null;
   releaseDate?: string;
   onBack: () => void;
   onGetTickets: () => void;
@@ -19,10 +20,11 @@ type Props = {
   trailerDisabled?: boolean;
 };
 
-/** Full-bleed hero for the detail screen: artwork, title and the two CTAs. */
+/** Full-bleed hero for the detail screen: artwork, logo/title and the two CTAs. */
 export const MovieHero: React.FC<Props> = ({
   title,
   backdropPath,
+  logoPath,
   releaseDate,
   onBack,
   onGetTickets,
@@ -30,9 +32,9 @@ export const MovieHero: React.FC<Props> = ({
   trailerLoading = false,
   trailerDisabled = false,
 }) => {
-  const formattedDate = formatLongDate(releaseDate);
   // The hero runs edge-to-edge, so the back row needs the inset itself.
   const insets = useSafeAreaInsets();
+  const logoUri = buildImageUrl(logoPath, 'w500');
 
   return (
     <View style={[styles.container, {paddingTop: insets.top}]}>
@@ -41,7 +43,7 @@ export const MovieHero: React.FC<Props> = ({
         style={StyleSheet.absoluteFillObject}
       />
       <LinearGradient
-        colors={['rgba(0,0,0,0.55)', 'rgba(0,0,0,0.15)', 'rgba(0,0,0,0.65)']}
+        colors={['rgba(0,0,0,0.45)', 'rgba(0,0,0,0.1)', 'rgba(0,0,0,0.55)']}
         style={StyleSheet.absoluteFillObject}
         pointerEvents="none"
       />
@@ -52,30 +54,33 @@ export const MovieHero: React.FC<Props> = ({
         hitSlop={12}
         onPress={onBack}
         style={styles.backRow}>
-        <Icon name="chevron-back" size={26} color={colors.textInverse} />
+        <Icon name="chevron-back" size={28} color={colors.textInverse} />
         <AppText variant="title" color={colors.textInverse}>
           Watch
         </AppText>
       </Pressable>
 
       <View style={styles.body}>
-        <AppText
-          variant="caption"
-          color={colors.textInverse}
-          style={styles.releaseLabel}>
-          In Theaters
-        </AppText>
-        <AppText variant="screenTitle" color={colors.textInverse} style={styles.title}>
-          {title}
-        </AppText>
-        {formattedDate ? (
+        {/* The design shows the movie's logo artwork; text is the fallback. */}
+        {logoUri ? (
+          <Image
+            source={{uri: logoUri}}
+            style={styles.logo}
+            resizeMode="contain"
+            accessibilityLabel={title}
+          />
+        ) : (
           <AppText
-            variant="sectionTitle"
-            color={colors.primary}
-            style={styles.date}>
-            {formattedDate}
+            variant="screenTitle"
+            color={colors.textInverse}
+            style={styles.titleFallback}>
+            {title}
           </AppText>
-        ) : null}
+        )}
+
+        <AppText variant="title" color={colors.textInverse} style={styles.date}>
+          {formatReleaseLine(releaseDate)}
+        </AppText>
 
         <Button
           label="Get Tickets"
@@ -109,11 +114,12 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     justifyContent: 'flex-end',
+    alignItems: 'center',
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.xxl,
   },
-  releaseLabel: {textAlign: 'center', opacity: 0.9},
-  title: {textAlign: 'center', marginTop: spacing.xs},
-  date: {textAlign: 'center', marginTop: spacing.xs, marginBottom: spacing.xl},
-  cta: {marginTop: spacing.md},
+  logo: {width: 220, height: 70, marginBottom: spacing.md},
+  titleFallback: {textAlign: 'center', marginBottom: spacing.md},
+  date: {textAlign: 'center', marginBottom: spacing.xl},
+  cta: {marginTop: spacing.md, width: 216},
 });

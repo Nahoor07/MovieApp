@@ -24,12 +24,18 @@ export const GenreList: React.FC<Props> = ({genres}) => {
           />
         ))}
       </View>
+      <View style={styles.divider} />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {paddingHorizontal: spacing.xl, paddingTop: spacing.xl},
-  row: {flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.md},
+  row: {flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.lg},
   chip: {marginRight: spacing.sm, marginBottom: spacing.sm},
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: colors.border,
+    marginTop: spacing.lg,
+  },
 });

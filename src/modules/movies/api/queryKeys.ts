@@ -7,4 +7,5 @@ export const movieKeys = {
   images: (id: number) => [...movieKeys.all, 'images', id] as const,
   search: (query: string) => [...movieKeys.all, 'search', query] as const,
   genres: () => [...movieKeys.all, 'genres'] as const,
+  genreShowcase: () => [...movieKeys.all, 'genre-showcase'] as const,
 };

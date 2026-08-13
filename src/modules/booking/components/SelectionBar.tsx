@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet, View} from 'react-native';
+import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import {AppText, Button} from '@shared/components';
 import {colors, radius, spacing} from '@theme';
@@ -8,40 +8,48 @@ import type {Seat} from '../types';
 type Props = {
   selectedSeats: Seat[];
   total: number;
-  onRemoveLast: () => void;
+  onRemove: (seat: Seat) => void;
   onSubmit: () => void;
 };
 
 export const SelectionBar: React.FC<Props> = ({
   selectedSeats,
   total,
-  onRemoveLast,
+  onRemove,
   onSubmit,
 }) => (
   <View style={styles.container}>
-    <View style={styles.tagRow}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.tagRow}>
       {selectedSeats.length > 0 ? (
-        <View style={styles.tag}>
-          <AppText variant="caption" color={colors.textPrimary}>
-            {`${selectedSeats.length} seat${selectedSeats.length === 1 ? '' : 's'}`}
-          </AppText>
-          <Icon
-            name="close"
-            size={14}
-            color={colors.textPrimary}
-            style={styles.tagIcon}
-            onPress={onRemoveLast}
-          />
-        </View>
+        selectedSeats.map(seat => (
+          <View key={seat.id} style={styles.tag}>
+            <AppText variant="label">{seat.column}</AppText>
+            <AppText variant="caption" style={styles.tagRowLabel}>
+              {`/ ${seat.row} row`}
+            </AppText>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Remove seat ${seat.column} row ${seat.row}`}
+              hitSlop={8}
+              onPress={() => onRemove(seat)}>
+              <Icon name="close" size={14} color={colors.textPrimary} />
+            </Pressable>
+          </View>
+        ))
       ) : (
-        <AppText variant="caption">No seats selected</AppText>
+        <AppText variant="caption">Tap a seat to select it</AppText>
       )}
-    </View>
+    </ScrollView>
 
     <View style={styles.actionRow}>
       <View style={styles.priceBlock}>
         <AppText variant="caption">Total Price</AppText>
-        <AppText variant="sectionTitle">{`$ ${total}`}</AppText>
+        <AppText variant="rowTitle" style={styles.price}>
+          {`$ ${total}`}
+        </AppText>
       </View>
       <Button
         label="Proceed to pay"
@@ -58,25 +66,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.lg,
     paddingBottom: spacing.xl,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
-    backgroundColor: colors.background,
+    backgroundColor: colors.headerBackground,
   },
-  tagRow: {flexDirection: 'row', alignItems: 'center', minHeight: 28},
+  tagRow: {alignItems: 'center', minHeight: 36},
   tag: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.surface,
-    borderRadius: radius.pill,
+    borderRadius: radius.md,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
+    paddingVertical: spacing.sm,
+    marginRight: spacing.sm,
   },
-  tagIcon: {marginLeft: spacing.sm},
-  actionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: spacing.md,
+  tagRowLabel: {marginHorizontal: spacing.xs},
+  actionRow: {flexDirection: 'row', alignItems: 'center', marginTop: spacing.lg},
+  priceBlock: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    marginRight: spacing.md,
   },
-  priceBlock: {marginRight: spacing.lg},
+  price: {marginTop: 2},
   button: {flex: 1},
 });

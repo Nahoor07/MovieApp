@@ -1,5 +1,5 @@
 import React from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import {Pressable, StyleSheet} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import {AppText, PosterImage} from '@shared/components';
 import {buildImageUrl} from '@shared/utils/image';
@@ -16,6 +16,7 @@ type Props = {
 export const MovieListCard: React.FC<Props> = ({movie, onPress}) => (
   <Pressable
     accessibilityRole="button"
+    // The date is not shown on the card, so it goes to the a11y label instead.
     accessibilityLabel={`${movie.title}. ${formatReleaseLine(movie.release_date)}`}
     onPress={() => onPress(movie)}
     style={({pressed}) => [styles.card, pressed && styles.pressed]}>
@@ -24,37 +25,35 @@ export const MovieListCard: React.FC<Props> = ({movie, onPress}) => (
       style={styles.image}
     />
     <LinearGradient
-      colors={['transparent', 'rgba(0,0,0,0.75)']}
+      colors={['transparent', 'rgba(0,0,0,0.55)']}
       style={styles.gradient}
       pointerEvents="none"
     />
-    <View style={styles.content} pointerEvents="none">
-      <AppText variant="cardTitle" color={colors.textInverse} numberOfLines={2}>
-        {movie.title}
-      </AppText>
-      <AppText variant="caption" color={colors.textInverse} style={styles.date}>
-        {formatReleaseLine(movie.release_date)}
-      </AppText>
-    </View>
+    <AppText
+      variant="cardTitle"
+      color={colors.textInverse}
+      numberOfLines={2}
+      style={styles.title}>
+      {movie.title}
+    </AppText>
   </Pressable>
 );
 
 const styles = StyleSheet.create({
   card: {
-    height: 210,
-    borderRadius: radius.lg,
+    height: 180,
+    borderRadius: radius.md,
     overflow: 'hidden',
     marginBottom: spacing.lg,
     backgroundColor: colors.surface,
   },
   pressed: {opacity: 0.9},
   image: {...StyleSheet.absoluteFillObject},
-  gradient: {position: 'absolute', left: 0, right: 0, bottom: 0, height: '60%'},
-  content: {
+  gradient: {position: 'absolute', left: 0, right: 0, bottom: 0, height: '55%'},
+  title: {
     position: 'absolute',
     left: spacing.lg,
     right: spacing.lg,
     bottom: spacing.lg,
   },
-  date: {marginTop: spacing.xs, opacity: 0.85},
 });

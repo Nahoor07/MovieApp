@@ -4,16 +4,16 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
 import {WatchScreen} from '@modules/movies/screens/WatchScreen';
 import {PlaceholderScreen} from '@shared/components/PlaceholderScreen';
-import {colors} from '@theme';
+import {colors, fonts} from '@theme';
 import type {TabParamList} from './types';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
 const ICONS: Record<keyof TabParamList, string> = {
-  Dashboard: 'grid-outline',
-  Watch: 'play-circle-outline',
-  MediaLibrary: 'albums-outline',
-  More: 'ellipsis-horizontal',
+  Dashboard: 'grid',
+  Watch: 'play-circle',
+  MediaLibrary: 'albums',
+  More: 'list',
 };
 
 const LABELS: Record<keyof TabParamList, string> = {
@@ -34,13 +34,14 @@ export const TabNavigator: React.FC = () => (
     screenOptions={({route}) => ({
       headerShown: false,
       tabBarActiveTintColor: colors.textInverse,
-      tabBarInactiveTintColor: colors.textMuted,
+      tabBarInactiveTintColor: '#827D88',
       tabBarStyle: styles.tabBar,
+      tabBarItemStyle: styles.item,
       tabBarLabelStyle: styles.label,
       tabBarLabel: LABELS[route.name],
       // eslint-disable-next-line react/no-unstable-nested-components -- required by the navigator API
-      tabBarIcon: ({color, size}) => (
-        <Icon name={ICONS[route.name]} color={color} size={size} />
+      tabBarIcon: ({color}) => (
+        <Icon name={ICONS[route.name]} color={color} size={22} />
       ),
     })}>
     <Tab.Screen name="Dashboard" component={DashboardScreen} />
@@ -52,11 +53,15 @@ export const TabNavigator: React.FC = () => (
 
 const styles = StyleSheet.create({
   tabBar: {
-    backgroundColor: colors.textPrimary,
+    backgroundColor: colors.tabBar,
     borderTopWidth: 0,
-    height: 74,
-    paddingTop: 8,
-    paddingBottom: 12,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    // Height is left to the navigator so the home-indicator inset is respected.
+    paddingTop: 12,
+    paddingBottom: 8,
+    elevation: 0,
   },
-  label: {fontSize: 10, fontWeight: '500'},
+  item: {paddingTop: 4},
+  label: {fontFamily: fonts.medium, fontSize: 10, marginTop: 4},
 });

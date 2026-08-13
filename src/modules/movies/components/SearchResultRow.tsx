@@ -24,11 +24,11 @@ export const SearchResultRow: React.FC<Props> = ({
     onPress={() => onPress(movie)}
     style={({pressed}) => [styles.row, pressed && styles.pressed]}>
     <PosterImage
-      uri={buildImageUrl(movie.poster_path ?? movie.backdrop_path, 'w185')}
+      uri={buildImageUrl(movie.backdrop_path ?? movie.poster_path, 'w342')}
       style={styles.thumb}
     />
     <View style={styles.info}>
-      <AppText variant="sectionTitle" numberOfLines={2}>
+      <AppText variant="rowTitle" numberOfLines={2}>
         {movie.title}
       </AppText>
       {genreLabel ? (
@@ -56,5 +56,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   info: {flex: 1, marginHorizontal: spacing.lg},
-  genre: {marginTop: spacing.xs},
+  genre: {marginTop: spacing.sm},
 });

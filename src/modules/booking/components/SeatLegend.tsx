@@ -1,22 +1,26 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {AppText} from '@shared/components';
-import {colors, radius, spacing} from '@theme';
+import {colors, spacing} from '@theme';
 import {REGULAR_PRICE, VIP_PRICE} from '../data/seatLayout';
+import {SeatView} from './Seat';
+import type {SeatStatus} from '../types';
 
-const ITEMS = [
-  {color: colors.seat.selected, label: 'Selected'},
-  {color: colors.seat.unavailable, label: 'Not available'},
-  {color: colors.seat.vip, label: `VIP (${VIP_PRICE}$)`},
-  {color: colors.seat.regular, label: `Regular (${REGULAR_PRICE}$)`},
+const ITEMS: {status: SeatStatus; selected: boolean; label: string}[] = [
+  {status: 'regular', selected: true, label: 'Selected'},
+  {status: 'unavailable', selected: false, label: 'Not available'},
+  {status: 'vip', selected: false, label: `VIP (${VIP_PRICE}$)`},
+  {status: 'regular', selected: false, label: `Regular (${REGULAR_PRICE} $)`},
 ];
 
 export const SeatLegend: React.FC = () => (
   <View style={styles.container}>
     {ITEMS.map(item => (
       <View key={item.label} style={styles.item}>
-        <View style={[styles.swatch, {backgroundColor: item.color}]} />
-        <AppText variant="caption">{item.label}</AppText>
+        <SeatView status={item.status} selected={item.selected} size={20} />
+        <AppText variant="caption" style={styles.label}>
+          {item.label}
+        </AppText>
       </View>
     ))}
   </View>
@@ -28,17 +32,13 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.lg,
+    backgroundColor: colors.headerBackground,
   },
   item: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '50%',
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
   },
-  swatch: {
-    width: 14,
-    height: 14,
-    borderRadius: radius.sm,
-    marginRight: spacing.sm,
-  },
+  label: {marginLeft: spacing.md},
 });

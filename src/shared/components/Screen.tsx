@@ -6,6 +6,8 @@ import {colors} from '@theme';
 type Props = {
   children: React.ReactNode;
   edges?: readonly Edge[];
+  /** Colour behind the status bar / safe area (white where a header sits). */
+  safeAreaColor?: string;
   backgroundColor?: string;
   statusBarStyle?: 'dark-content' | 'light-content';
   style?: StyleProp<ViewStyle>;
@@ -15,13 +17,14 @@ type Props = {
 export const Screen: React.FC<Props> = ({
   children,
   edges = ['top'],
+  safeAreaColor = colors.headerBackground,
   backgroundColor = colors.background,
   statusBarStyle = 'dark-content',
   style,
 }) => (
-  <SafeAreaView edges={edges} style={[styles.flex, {backgroundColor}]}>
-    <StatusBar barStyle={statusBarStyle} backgroundColor={backgroundColor} />
-    <View style={[styles.flex, style]}>{children}</View>
+  <SafeAreaView edges={edges} style={[styles.flex, {backgroundColor: safeAreaColor}]}>
+    <StatusBar barStyle={statusBarStyle} backgroundColor={safeAreaColor} />
+    <View style={[styles.flex, {backgroundColor}, style]}>{children}</View>
   </SafeAreaView>
 );
 
