@@ -14,3 +14,5 @@ gem 'bigdecimal'
 gem 'logger'
 gem 'benchmark'
 gem 'mutex_m'
+# Provides `kconv`, which xcodeproj (< 1.26) still requires.
+gem 'nkf'

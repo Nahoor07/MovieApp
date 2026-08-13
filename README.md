@@ -1,97 +1,129 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# MovieApp
 
-# Getting Started
+A React Native (CLI) app that lists upcoming movies from The Movie Database
+(TMDb), lets you view details, play trailers full-screen, search titles, and pick
+seats in a cinema hall.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+| Screen | What it does |
+| --- | --- |
+| **Watch (Movie List)** | `GET /movie/upcoming` — infinite-scrolling list of upcoming movies with pull-to-refresh |
+| **Movie Detail** | `GET /movie/{id}` + `GET /movie/{id}/images` — hero artwork, genres, overview, "Get Tickets" and "Watch Trailer" |
+| **Trailer Player** | `GET /movie/{id}/videos` — full-screen YouTube player, autoplays, closes itself when the trailer ends, dismissible with **Done** |
+| **Search** | `GET /search/movie` — debounced search with genre labels on each result |
+| **Seat Mapping** | UI only — date strip, showtimes, seat grid with VIP/regular/unavailable states, live total |
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Getting started
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 1. Add your TMDb API key
 
-```sh
-# Using npm
-npm start
+The assignment key is a placeholder. Get a free key from
+[TMDb](https://developer.themoviedb.org/docs/getting-started) and set it in
+[src/config/env.ts](src/config/env.ts):
 
-# OR using Yarn
-yarn start
+```ts
+export const ENV = {
+  TMDB_API_KEY: 'your_key_here',
+  ...
+};
 ```
 
-## Step 2: Build and run your app
+Without a valid key every request returns `401` and the app shows a clear error
+telling you to update this file.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 2. Install
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npm install
+cd ios && bundle install && bundle exec pod install && cd ..
 ```
 
-### iOS
+### 3. Run
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm start          # Metro
+npm run ios        # iOS simulator
+npm run android    # Android emulator
 ```
 
-Then, and every time you update your native dependencies, run:
+### Checks
 
-```sh
-bundle exec pod install
+```bash
+npx tsc --noEmit   # types
+npm run lint       # eslint
+npm test           # jest
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Architecture
 
-```sh
-# Using npm
-npm run ios
+Feature-modular. Each module owns its API calls, hooks, components, and screens,
+so a feature can be added or removed without touching the others. No file
+exceeds 300 lines.
 
-# OR using Yarn
-yarn ios
+```
+src/
+├── app/                    App root, providers, error boundary
+├── config/                 env.ts — API key, base URLs, timeouts
+├── navigation/             RootNavigator, TabNavigator, route types
+├── services/api/           axios client, error normalizer, QueryClient
+├── shared/                 Cross-feature building blocks
+│   ├── components/         AppText, Button, Chip, Loader, ErrorState,
+│   │                       EmptyState, PosterImage, SearchBar, Screen
+│   ├── hooks/              useDebouncedValue
+│   └── utils/              date, image URL helpers
+├── theme/                  colors, spacing, radius, typography tokens
+└── modules/
+    ├── movies/             api/ hooks/ components/ screens/ types.ts
+    ├── trailer/            screens/TrailerScreen.tsx
+    └── booking/            data/ hooks/ components/ screens/ types.ts
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Key decisions
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- **TanStack Query** for all server state — caching, retries, pagination, and
+  loading/error states come free, so screens stay presentational. 4xx responses
+  are never retried (see [queryClient.ts](src/services/api/queryClient.ts)).
+- **One axios instance** injects `api_key` on every request, so no feature
+  module deals with auth. Failures are normalized into a typed `ApiError` with a
+  user-readable message.
+- **Path aliases** (`@modules`, `@shared`, `@theme`, …) configured in both
+  `babel.config.js` and `tsconfig.json` — no `../../../` imports.
+- **Design tokens** in `src/theme` rather than inline hex values, so restyling
+  is a one-file change.
+- **Trailer selection** prefers an official YouTube trailer, then any trailer,
+  then a teaser — TMDb video lists are inconsistent
+  ([useMovieTrailer.ts](src/modules/movies/hooks/useMovieTrailer.ts)).
+- **Seat mapping is deliberately UI-only**, as specified. Selection lives in
+  local state via `useSeatSelection`; no booking request is made.
 
-## Step 3: Modify your app
+## Notes and scope
 
-Now that you have successfully run the app, let's make changes!
+- The Figma file was not accessible to this account, so spacing and the exact
+  palette are approximated from the design's published screens. Tokens are
+  centralized in [src/theme/colors.ts](src/theme/colors.ts) and
+  [src/theme/spacing.ts](src/theme/spacing.ts) if they need adjusting.
+- Dashboard, Media Library, and More tabs render labelled placeholders — they
+  are outside the assignment scope.
+- Checkout after seat selection is out of scope and shows a confirmation alert.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Requirements
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- Node ≥ 20.19 (the project targets React Native 0.83)
+- Ruby + Bundler for CocoaPods, Xcode for iOS, JDK 17 for Android
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Toolchain notes
 
-## Congratulations! :tada:
+Two version constraints are deliberate — please don't bump them blindly:
 
-You've successfully run and modified your React Native App. :partying_face:
+- **`react-native-screens` is pinned to `4.11.1`.** Versions from ~4.2x use
+  codegen syntax (`HostInstance`) that React Native 0.83's Babel plugin cannot
+  parse, which breaks the Metro bundle with
+  `The first argument of method blur must be of type React.ElementRef<>`.
+- **The Gemfile adds `gem 'nkf'`.** Ruby 3.4 dropped `kconv` from the standard
+  library, and the pinned `xcodeproj` (< 1.26) still requires it, so
+  `pod install` fails with `cannot load such file -- kconv` without it.
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+React Native 0.83 is used rather than 0.81 because 0.81's bundled `fmt`
+library fails to compile against Xcode 26's Clang (`call to consteval function
+... is not a constant expression`).

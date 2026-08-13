@@ -1,0 +1,31 @@
+import React from 'react';
+import {NavigationContainer} from '@react-navigation/native';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {MovieDetailScreen} from '@modules/movies/screens/MovieDetailScreen';
+import {SearchScreen} from '@modules/movies/screens/SearchScreen';
+import {SeatMappingScreen} from '@modules/booking/screens/SeatMappingScreen';
+import {TrailerScreen} from '@modules/trailer/screens/TrailerScreen';
+import {TabNavigator} from './TabNavigator';
+import type {RootStackParamList} from './types';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+export const RootNavigator: React.FC = () => (
+  <NavigationContainer>
+    <Stack.Navigator screenOptions={{headerShown: false}}>
+      <Stack.Screen name="Tabs" component={TabNavigator} />
+      <Stack.Screen name="MovieDetail" component={MovieDetailScreen} />
+      <Stack.Screen name="Search" component={SearchScreen} />
+      <Stack.Screen name="SeatMapping" component={SeatMappingScreen} />
+      <Stack.Screen
+        name="Trailer"
+        component={TrailerScreen}
+        options={{
+          presentation: 'fullScreenModal',
+          animation: 'fade',
+          orientation: 'all',
+        }}
+      />
+    </Stack.Navigator>
+  </NavigationContainer>
+);
