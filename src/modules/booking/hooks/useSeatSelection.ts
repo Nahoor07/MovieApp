@@ -4,9 +4,18 @@ import type {Seat} from '../types';
 
 const MAX_SEATS = 8;
 
-/** Local-only seat selection state for the UI mock. */
-export const useSeatSelection = () => {
-  const seats = useMemo(buildSeatLayout, []);
+/**
+ * Seat selection state for one showing. Seats already booked on this device
+ * are folded into the layout as unavailable, so they cannot be picked twice.
+ */
+export const useSeatSelection = (takenIds: Set<string> = new Set()) => {
+  const seats = useMemo(
+    () =>
+      buildSeatLayout().map(seat =>
+        takenIds.has(seat.id) ? {...seat, status: 'unavailable' as const} : seat,
+      ),
+    [takenIds],
+  );
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   const toggleSeat = useCallback((seat: Seat) => {
@@ -28,9 +37,16 @@ export const useSeatSelection = () => {
 
   const clear = useCallback(() => setSelectedIds([]), []);
 
+  // Coming back from a confirmed booking, the seats just bought are now taken;
+  // drop them from the selection instead of leaving them highlighted.
+  const activeIds = useMemo(
+    () => selectedIds.filter(id => !takenIds.has(id)),
+    [selectedIds, takenIds],
+  );
+
   const selectedSeats = useMemo(
-    () => seats.filter(seat => selectedIds.includes(seat.id)),
-    [seats, selectedIds],
+    () => seats.filter(seat => activeIds.includes(seat.id)),
+    [seats, activeIds],
   );
 
   const total = useMemo(
@@ -40,7 +56,7 @@ export const useSeatSelection = () => {
 
   return {
     seats,
-    selectedIds: useMemo(() => new Set(selectedIds), [selectedIds]),
+    selectedIds: useMemo(() => new Set(activeIds), [activeIds]),
     selectedSeats,
     total,
     toggleSeat,

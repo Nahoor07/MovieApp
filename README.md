@@ -1,30 +1,87 @@
 # MovieApp
 
-A React Native (CLI) app that lists upcoming movies from The Movie Database
-(TMDb), lets you view details, play trailers full-screen, search titles, and pick
-seats in a cinema hall.
+A React Native (CLI) app for a cinema: browse upcoming movies from The Movie
+Database (TMDb), read details, play trailers full-screen, search the catalogue,
+then pick a showtime, choose seats and keep the ticket on the device.
 
-## Features
+<p align="center">
+  <img src="docs/screenshots/watch.png" alt="Watch — upcoming movies" width="260" />
+</p>
 
-| Screen | What it does |
-| --- | --- |
-| **Watch (Movie List)** | `GET /movie/upcoming` — infinite-scrolling list of upcoming movies with pull-to-refresh |
-| **Movie Detail** | `GET /movie/{id}` + `GET /movie/{id}/images` — backdrop hero with the movie's **logo artwork**, genres, overview, "Get Tickets" and "Watch Trailer" |
-| **Trailer Player** | `GET /movie/{id}/videos` — full-screen YouTube player, autoplays, closes itself when the trailer ends, dismissible with **Done** |
-| **Search** | `GET /search/movie` — three states matching the design: category grid when idle, "Top Results" while typing, "N Results Found" once submitted |
-| **Showtime** | UI only — date strip and horizontally scrolling showtime cards, each with a miniature hall preview |
-| **Seat Mapping** | UI only — hall map with aisles and row numbers, zoom controls, seat legend, per-seat chips and a live total |
+<!--
+  Capture the rest with ./scripts/screenshot.sh <name> (booted simulator) and
+  uncomment the row below:
 
-The search landing grid borrows a popular movie's backdrop per genre
-(`GET /discover/movie`) because TMDb genres carry no artwork of their own.
+<p align="center">
+  <img src="docs/screenshots/detail.png" width="260" />
+  <img src="docs/screenshots/seat-map.png" width="260" />
+  <img src="docs/screenshots/confirmation.png" width="260" />
+  <img src="docs/screenshots/my-bookings.png" width="260" />
+  <img src="docs/screenshots/search.png" width="260" />
+</p>
+-->
+
+## What the app does
+
+### Browsing
+
+**Watch** is the home tab: an infinite-scrolling list of upcoming releases
+(`GET /movie/upcoming`) with pull-to-refresh. Tapping a card opens **Movie
+Detail** (`GET /movie/{id}` + `/images`), a backdrop hero that prefers the
+movie's own logo artwork over plain text, with genres, overview, and two
+actions — *Get Tickets* and *Watch Trailer*.
+
+**Trailer** plays full-screen (`GET /movie/{id}/videos`). TMDb's video lists are
+inconsistent, so the app prefers an official YouTube trailer, then any trailer,
+then a teaser. It autoplays, rotates, and closes itself when the video ends.
+
+**Search** has the three states from the design: a category grid while idle
+(each genre borrows a popular movie's backdrop via `GET /discover/movie`, since
+TMDb genres carry no artwork), "Top Results" while typing — debounced 400 ms,
+minimum two characters — and "N Results Found" once submitted. The ✕ clears a
+typed query first, and leaves search on an empty field.
+
+### Booking
+
+Three steps, all reachable from *Get Tickets*:
+
+1. **Showtime** — a rolling date strip built from *today* forward with moment,
+   so a past date can never be selected, plus showtime cards with hall previews.
+2. **Seat map** — the hall with aisles, row numbers, zoom controls and a legend.
+   Picking a seat pops it; the selection bar shows chips and a live total.
+   **Seats already booked on this device are greyed out**, scoped to that exact
+   screening — the same seat is still free at another time.
+3. **Confirmation** — an animated success screen: the badge springs in, the
+   checkmark pops, rings pulse outward, then the ticket and actions stagger up.
+   It shows the movie, showing, seats, booking reference and total paid.
+
+Bookings are written to **AsyncStorage** before the confirmation screen opens,
+so the ticket survives even if the app dies mid-flow. The **More** tab lists
+every stored booking — newest first, with a relative "booked 2 hours ago"
+timestamp — and each can be cancelled, which frees its seats again.
+
+### When TMDb is unavailable
+
+Rather than collapsing into an error screen, the app falls back to a bundled
+catalogue of twelve movies with real TMDb artwork paths. It kicks in when the
+API key is missing or still the placeholder (no request is made at all), or
+when a live request fails — offline, timeout, or an outage. Set
+`USE_STATIC_FALLBACK: false` in [src/config/env.ts](src/config/env.ts) to
+surface real API errors instead.
+
+### Elsewhere
+
+Dashboard and Media Library are outside this assignment's scope. They render a
+described "in development" state — what the section will hold, plus a route back
+to Watch — rather than a dead end.
 
 ## Getting started
 
-### 1. Add your TMDb API key
+### 1. TMDb API key
 
-The assignment key is a placeholder. Get a free key from
-[TMDb](https://developer.themoviedb.org/docs/getting-started) and set it in
-[src/config/env.ts](src/config/env.ts):
+A working key ships in [src/config/env.ts](src/config/env.ts). To use your own,
+get a free **v3** key from
+[TMDb](https://developer.themoviedb.org/docs/getting-started) and set it:
 
 ```ts
 export const ENV = {
@@ -33,8 +90,8 @@ export const ENV = {
 };
 ```
 
-Without a valid key every request returns `401` and the app shows a clear error
-telling you to update this file.
+It must be the v3 API key, not the v4 read-access token — the client sends it as
+an `api_key` query parameter.
 
 ### 2. Install
 
@@ -51,6 +108,8 @@ npm run ios        # iOS simulator
 npm run android    # Android emulator
 ```
 
+Signing is only needed for a physical device; the simulator needs none.
+
 ### Checks
 
 ```bash
@@ -59,16 +118,24 @@ npm run lint       # eslint
 npm test           # jest
 ```
 
+### Screenshots
+
+With the app running on a booted simulator:
+
+```bash
+./scripts/screenshot.sh watch   # -> docs/screenshots/watch.png
+```
+
 ## Architecture
 
-Feature-modular. Each module owns its API calls, hooks, components, and screens,
+Feature-modular. Each module owns its API calls, hooks, components and screens,
 so a feature can be added or removed without touching the others. No file
 exceeds 300 lines.
 
 ```
 src/
 ├── app/                    App root, providers, error boundary
-├── config/                 env.ts — API key, base URLs, timeouts
+├── config/                 env.ts — API key, base URLs, timeouts, fallback flag
 ├── navigation/             RootNavigator, TabNavigator, route types
 ├── services/api/           axios client, error normalizer, QueryClient
 ├── shared/                 Cross-feature building blocks
@@ -78,42 +145,42 @@ src/
 │   └── utils/              date, image URL helpers
 ├── theme/                  colors, spacing, radius, typography tokens
 └── modules/
-    ├── movies/             api/ hooks/ components/ screens/ types.ts
+    ├── movies/             api/ (incl. staticData) hooks/ components/ screens/
     ├── trailer/            screens/TrailerScreen.tsx
-    └── booking/            data/ hooks/ components/ screens/ types.ts
+    └── booking/            data/ hooks/ storage/ components/ screens/
 ```
 
 ### Key decisions
 
-- **TanStack Query** for all server state — caching, retries, pagination, and
-  loading/error states come free, so screens stay presentational. 4xx responses
-  are never retried (see [queryClient.ts](src/services/api/queryClient.ts)).
-- **One axios instance** injects `api_key` on every request, so no feature
-  module deals with auth. Failures are normalized into a typed `ApiError` with a
+- **TanStack Query** for all state that lives outside React — TMDb responses and
+  AsyncStorage alike — so caching, retries, pagination and loading/error states
+  come free and screens stay presentational. 4xx responses are never retried
+  ([queryClient.ts](src/services/api/queryClient.ts)).
+- **One axios instance** injects `api_key` on every request, so no feature module
+  deals with auth. Failures normalize into a typed `ApiError` with a
   user-readable message.
-- **Path aliases** (`@modules`, `@shared`, `@theme`, …) configured in both
-  `babel.config.js` and `tsconfig.json` — no `../../../` imports.
-- **Design tokens** in `src/theme` rather than inline hex values, so restyling
-  is a one-file change. **Poppins** (Regular/Medium/SemiBold/Bold) ships in
-  `src/assets/fonts` and is linked to both platforms via `react-native.config.js`
-  — type styles reference `fontFamily`, never `fontWeight`, since RN needs the
-  concrete family name to pick the right cut.
-- **Trailer selection** prefers an official YouTube trailer, then any trailer,
-  then a teaser — TMDb video lists are inconsistent
-  ([useMovieTrailer.ts](src/modules/movies/hooks/useMovieTrailer.ts)).
-- **Seat mapping is deliberately UI-only**, as specified. Selection lives in
-  local state via `useSeatSelection`; no booking request is made.
+- **Static fallback lives at the API boundary**
+  ([moviesApi.ts](src/modules/movies/api/moviesApi.ts)), so no hook or screen
+  knows whether data came from TMDb or the bundle.
+- **Bookings persist before navigation**, not after, and the list is re-read
+  from storage rather than trusted from memory on every write
+  ([bookingsStorage.ts](src/modules/booking/storage/bookingsStorage.ts)).
+- **moment** for dates: it parses `YYYY-MM-DD` in local time (`Date` treats it as
+  UTC and can shift a day) and needs no Intl data, which older Android JSC
+  builds ship without.
+- **Animations use RN's `Animated` with the native driver** — no extra
+  dependency for the confirmation sequence or the seat pop.
+- **Path aliases** (`@modules`, `@shared`, `@theme`, …) in both `babel.config.js`
+  and `tsconfig.json` — no `../../../` imports.
+- **Design tokens** in `src/theme` rather than inline hex. **Poppins** ships in
+  `src/assets/fonts`, linked via `react-native.config.js`; type styles reference
+  `fontFamily`, never `fontWeight`, since RN needs the concrete family name.
 
-## Notes and scope
+### Tests
 
-- The Figma file itself is not readable by this account (the MCP integration
-  needs *edit* access), so the UI was built from exported screenshots of the
-  design. Tokens are centralized in [src/theme/colors.ts](src/theme/colors.ts),
-  [src/theme/spacing.ts](src/theme/spacing.ts), and
-  [src/theme/typography.ts](src/theme/typography.ts) if anything needs nudging.
-- Dashboard, Media Library, and More tabs render labelled placeholders — they
-  are outside the assignment scope.
-- Checkout after seat selection is out of scope and shows a confirmation alert.
+Jest covers the pure logic: seat-layout generation and determinism, the rolling
+show dates, date/image utils, and the bookings store round-trip — including
+removal, ordering and tolerance of corrupt storage.
 
 ## Requirements
 
@@ -132,6 +199,14 @@ Two version constraints are deliberate — please don't bump them blindly:
   library, and the pinned `xcodeproj` (< 1.26) still requires it, so
   `pod install` fails with `cannot load such file -- kconv` without it.
 
-React Native 0.83 is used rather than 0.81 because 0.81's bundled `fmt`
-library fails to compile against Xcode 26's Clang (`call to consteval function
-... is not a constant expression`).
+React Native 0.83 is used rather than 0.81 because 0.81's bundled `fmt` library
+fails to compile against Xcode 26's Clang (`call to consteval function ... is not
+a constant expression`).
+
+### Notes
+
+- The Figma file is not readable by this account (the MCP integration needs
+  *edit* access), so the UI was built from exported screenshots of the design.
+- Checkout/payment is mocked — no payment provider is integrated; the
+  confirmation represents a completed purchase locally.
+# MovieApp

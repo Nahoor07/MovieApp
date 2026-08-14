@@ -36,11 +36,9 @@ export const SearchBar: React.FC<Props> = ({
     />
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Clear search"
-      onPress={() => {
-        onChangeText('');
-        onCancel?.();
-      }}
+      // What the button does depends on the field, so the label follows it.
+      accessibilityLabel={value ? 'Clear search' : 'Close search'}
+      onPress={onCancel}
       hitSlop={10}>
       <Icon name="close" size={20} color={colors.textPrimary} />
     </Pressable>

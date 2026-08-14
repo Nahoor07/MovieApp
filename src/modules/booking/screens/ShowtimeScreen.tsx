@@ -1,4 +1,4 @@
-import React, {useCallback, useState} from 'react';
+import React, {useCallback, useMemo, useState} from 'react';
 import {ScrollView, StyleSheet, View} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import type {NativeStackNavigationProp, NativeStackScreenProps} from '@react-navigation/native-stack';
@@ -9,7 +9,7 @@ import type {RootStackParamList} from '@navigation/types';
 import {ScreenHeader} from '@modules/movies/components/ScreenHeader';
 import {DateStrip} from '../components/DateStrip';
 import {ShowtimeCard} from '../components/ShowtimeCard';
-import {SHOW_DATES, SHOWTIMES} from '../data/seatLayout';
+import {buildShowDates, SHOWTIMES} from '../data/seatLayout';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Showtime'>;
 type Nav = NativeStackNavigationProp<RootStackParamList>;
@@ -19,11 +19,13 @@ export const ShowtimeScreen: React.FC = () => {
   const navigation = useNavigation<Nav>();
   const {params} = useRoute<Props['route']>();
 
-  const [dateId, setDateId] = useState(SHOW_DATES[0].id);
+  // Built once per visit so the strip always starts on today's date.
+  const showDates = useMemo(() => buildShowDates(), []);
+  const [dateId, setDateId] = useState(showDates[0].id);
   const [showtimeId, setShowtimeId] = useState(SHOWTIMES[0].id);
 
   const goToSeats = useCallback(() => {
-    const date = SHOW_DATES.find(d => d.id === dateId) ?? SHOW_DATES[0];
+    const date = showDates.find(d => d.id === dateId) ?? showDates[0];
     const showtime = SHOWTIMES.find(s => s.id === showtimeId) ?? SHOWTIMES[0];
 
     navigation.navigate('SeatMapping', {
@@ -32,7 +34,7 @@ export const ShowtimeScreen: React.FC = () => {
       time: showtime.time,
       hall: showtime.hall,
     });
-  }, [navigation, params.title, dateId, showtimeId]);
+  }, [navigation, params.title, showDates, dateId, showtimeId]);
 
   return (
     <Screen>
@@ -47,7 +49,7 @@ export const ShowtimeScreen: React.FC = () => {
         <AppText variant="title" style={styles.sectionTitle}>
           Date
         </AppText>
-        <DateStrip dates={SHOW_DATES} selectedId={dateId} onSelect={setDateId} />
+        <DateStrip dates={showDates} selectedId={dateId} onSelect={setDateId} />
 
         <ScrollView
           horizontal

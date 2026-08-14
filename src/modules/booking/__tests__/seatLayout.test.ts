@@ -1,9 +1,30 @@
+import moment from 'moment';
 import {
   buildSeatLayout,
+  buildShowDates,
   REGULAR_PRICE,
   SEATS_PER_ROW,
+  SHOW_DATE_COUNT,
   VIP_PRICE,
 } from '../data/seatLayout';
+
+describe('show dates', () => {
+  const dates = buildShowDates();
+
+  it('starts today and runs forward', () => {
+    expect(dates).toHaveLength(SHOW_DATE_COUNT);
+    expect(dates[0].isoDate).toBe(moment().format('YYYY-MM-DD'));
+    expect(dates[0].label).toBe('Today');
+    expect(dates[SHOW_DATE_COUNT - 1].isoDate).toBe(
+      moment().add(SHOW_DATE_COUNT - 1, 'days').format('YYYY-MM-DD'),
+    );
+  });
+
+  it('never offers a past date', () => {
+    const today = moment().startOf('day');
+    expect(dates.every(d => moment(d.isoDate).isSameOrAfter(today))).toBe(true);
+  });
+});
 
 describe('seat layout', () => {
   const seats = buildSeatLayout();

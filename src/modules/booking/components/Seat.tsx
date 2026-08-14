@@ -1,5 +1,5 @@
-import React from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import React, {useEffect, useRef} from 'react';
+import {Animated, Pressable, StyleSheet, View} from 'react-native';
 import {colors} from '@theme';
 import type {SeatStatus} from '../types';
 
@@ -38,6 +38,32 @@ export const SeatView: React.FC<Props> = ({
 }) => {
   const color = seatColor(status, selected);
   const disabled = status === 'unavailable' || !onPress;
+  const pop = useRef(new Animated.Value(1)).current;
+  const mounted = useRef(false);
+
+  // Picking a seat pops it, so the tap reads as "taken" before checkout.
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    if (!selected) {
+      return;
+    }
+    Animated.sequence([
+      Animated.timing(pop, {
+        toValue: 1.4,
+        duration: 110,
+        useNativeDriver: true,
+      }),
+      Animated.spring(pop, {
+        toValue: 1,
+        friction: 4,
+        tension: 140,
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [selected, pop]);
 
   return (
     <Pressable
@@ -46,25 +72,27 @@ export const SeatView: React.FC<Props> = ({
       accessibilityRole={onPress ? 'button' : undefined}
       accessibilityState={onPress ? {selected, disabled} : undefined}
       accessibilityLabel={label}
-      style={[styles.wrapper, {width: size, height: size}]}>
-      <View
-        style={[
-          styles.cushion,
-          {backgroundColor: color, height: size * 0.72, borderRadius: size * 0.22},
-        ]}
-      />
-      <View
-        style={[
-          styles.base,
-          {backgroundColor: color, height: size * 0.16, borderRadius: size * 0.08},
-        ]}
-      />
+      style={{width: size, height: size}}>
+      <Animated.View style={[styles.wrapper, {transform: [{scale: pop}]}]}>
+        <View
+          style={[
+            styles.cushion,
+            {backgroundColor: color, height: size * 0.72, borderRadius: size * 0.22},
+          ]}
+        />
+        <View
+          style={[
+            styles.base,
+            {backgroundColor: color, height: size * 0.16, borderRadius: size * 0.08},
+          ]}
+        />
+      </Animated.View>
     </Pressable>
   );
 };
 
 const styles = StyleSheet.create({
-  wrapper: {justifyContent: 'space-between'},
+  wrapper: {flex: 1, justifyContent: 'space-between'},
   cushion: {width: '100%'},
   base: {width: '78%', alignSelf: 'center'},
 });

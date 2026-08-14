@@ -1,5 +1,7 @@
 export const colors = {
   primary: '#61C3F2',
+  /** 12% primary over the canvas — badges and soft fills. */
+  primarySoft: '#E4F3FC',
   /** App canvas behind content; headers stay white. */
   background: '#F6F6FA',
   headerBackground: '#FFFFFF',

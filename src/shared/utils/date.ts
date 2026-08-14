@@ -1,8 +1,11 @@
-const FORMATTER = new Intl.DateTimeFormat('en-US', {
-  month: 'long',
-  day: 'numeric',
-  year: 'numeric',
-});
+import moment from 'moment';
+
+/**
+ * moment rather than Intl.DateTimeFormat: it parses "YYYY-MM-DD" in local time
+ * (Date treats it as UTC and can shift the day) and needs no Intl data, which
+ * older Android JSC builds ship without.
+ */
+const LONG_DATE = 'MMMM D, YYYY';
 
 /** "2021-12-22" -> "In Theaters December 22, 2021" */
 export const formatReleaseLine = (releaseDate?: string): string => {
@@ -15,8 +18,8 @@ export const formatLongDate = (date?: string): string | undefined => {
   if (!date) {
     return undefined;
   }
-  const parsed = new Date(date);
-  return Number.isNaN(parsed.getTime()) ? undefined : FORMATTER.format(parsed);
+  const parsed = moment(date, ['YYYY-MM-DD', moment.ISO_8601]);
+  return parsed.isValid() ? parsed.format(LONG_DATE) : undefined;
 };
 
 /** 125 -> "2h 5min" */

@@ -1,3 +1,4 @@
+import moment from 'moment';
 import type {Seat, ShowDate, Showtime} from '../types';
 
 export const REGULAR_PRICE = 50;
@@ -43,13 +44,23 @@ export const buildSeatLayout = (): Seat[] => {
   return seats;
 };
 
-export const SHOW_DATES: ShowDate[] = [
-  {id: 'd1', label: '5 Mar', isoDate: '2021-03-05'},
-  {id: 'd2', label: '6 Mar', isoDate: '2021-03-06'},
-  {id: 'd3', label: '7 Mar', isoDate: '2021-03-07'},
-  {id: 'd4', label: '8 Mar', isoDate: '2021-03-08'},
-  {id: 'd5', label: '9 Mar', isoDate: '2021-03-09'},
-];
+/** How many days of showtimes the date strip offers. */
+export const SHOW_DATE_COUNT = 5;
+
+/**
+ * Rolling date strip starting today — built at call time rather than hardcoded
+ * so the booking flow never offers a date in the past.
+ */
+export const buildShowDates = (count = SHOW_DATE_COUNT): ShowDate[] =>
+  Array.from({length: count}, (_, index) => {
+    const day = moment().startOf('day').add(index, 'days');
+
+    return {
+      id: day.format('YYYY-MM-DD'),
+      label: index === 0 ? 'Today' : day.format('D MMM'),
+      isoDate: day.format('YYYY-MM-DD'),
+    };
+  });
 
 export const SHOWTIMES: Showtime[] = [
   {id: 't1', time: '12:30', hall: 'Cinetech + Hall 1', priceFrom: 50, bonus: 2500},

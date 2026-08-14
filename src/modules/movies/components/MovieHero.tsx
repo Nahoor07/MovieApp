@@ -90,7 +90,7 @@ export const MovieHero: React.FC<Props> = ({
         />
         <Button
           label="Watch Trailer"
-          variant="outline"
+          variant="outlineInverse"
           icon="play"
           onPress={onWatchTrailer}
           loading={trailerLoading}

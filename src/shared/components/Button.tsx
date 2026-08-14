@@ -11,7 +11,8 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import {colors, radius, spacing} from '@theme';
 import {AppText} from './AppText';
 
-type Variant = 'primary' | 'outline';
+/** `outlineInverse` keeps white content for outlined buttons over artwork. */
+type Variant = 'primary' | 'outline' | 'outlineInverse';
 
 type Props = {
   label: string;
@@ -34,8 +35,11 @@ export const Button: React.FC<Props> = ({
   style,
   testID,
 }) => {
-  const isOutline = variant === 'outline';
-  const contentColor = isOutline ? colors.textInverse : colors.textInverse;
+  const isOutline = variant !== 'primary';
+  // Outlined buttons sit on the light canvas, so their content takes the brand
+  // colour; only the inverse variant stays white for dark artwork behind it.
+  const contentColor =
+    variant === 'outline' ? colors.primary : colors.textInverse;
   const isDisabled = disabled || loading;
 
   return (

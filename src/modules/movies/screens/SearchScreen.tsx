@@ -44,6 +44,17 @@ export const SearchScreen: React.FC = () => {
     [navigation],
   );
 
+  /** First press clears a typed query; on an empty field it leaves search. */
+  const onCancel = useCallback(() => {
+    setSubmitted(false);
+    if (term.length > 0) {
+      setTerm('');
+      return;
+    }
+    Keyboard.dismiss();
+    navigation.goBack();
+  }, [term, navigation]);
+
   const onTilePress = useCallback((tile: GenreTile) => {
     setTerm(tile.name);
     setSubmitted(false);
@@ -139,7 +150,7 @@ export const SearchScreen: React.FC = () => {
               setSubmitted(false);
             }}
             onSubmit={() => search.enabled && setSubmitted(true)}
-            onCancel={() => setSubmitted(false)}
+            onCancel={onCancel}
             autoFocus
           />
         </View>

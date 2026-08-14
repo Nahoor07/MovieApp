@@ -1,7 +1,10 @@
 import React, {useCallback, useState} from 'react';
 import {Alert, ScrollView, StyleSheet, View} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import type {NativeStackScreenProps} from '@react-navigation/native-stack';
+import type {
+  NativeStackNavigationProp,
+  NativeStackScreenProps,
+} from '@react-navigation/native-stack';
 import {Screen} from '@shared/components';
 import {formatLongDate} from '@shared/utils/date';
 import {spacing} from '@theme';
@@ -13,25 +16,52 @@ import {SeatLegend} from '../components/SeatLegend';
 import {SelectionBar} from '../components/SelectionBar';
 import {ZoomControls} from '../components/ZoomControls';
 import {useSeatSelection} from '../hooks/useSeatSelection';
+import {useSaveBooking, useTakenSeatIds} from '../hooks/useBookings';
+import {createBooking} from '../storage/bookingsStorage';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SeatMapping'>;
+type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 const SEAT_SIZES = [8, 11, 14, 18];
 const DEFAULT_ZOOM = 1;
 
 /** Step 2 of booking. UI only — no booking request is made. */
 export const SeatMappingScreen: React.FC = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<Nav>();
   const {params} = useRoute<Props['route']>();
-  const selection = useSeatSelection();
+  const takenIds = useTakenSeatIds({
+    movieTitle: params.title,
+    isoDate: params.isoDate,
+    time: params.time,
+    hall: params.hall,
+  });
+  const selection = useSeatSelection(takenIds);
+  const save = useSaveBooking();
   const [zoom, setZoom] = useState(DEFAULT_ZOOM);
 
   const onSubmit = useCallback(() => {
-    Alert.alert(
-      'Seats selected',
-      `${selection.selectedSeats.length} seat(s) · $${selection.total}\n\nCheckout is out of scope for this assignment.`,
-    );
-  }, [selection.selectedSeats.length, selection.total]);
+    const booking = createBooking({
+      movieTitle: params.title,
+      isoDate: params.isoDate,
+      time: params.time,
+      hall: params.hall,
+      seats: selection.selectedSeats,
+      total: selection.total,
+    });
+
+    // Persist first so the ticket exists even if the app dies on this screen.
+    save.mutate(booking, {
+      onError: error =>
+        Alert.alert(
+          'Booking not saved',
+          `Your seats are confirmed, but the ticket could not be stored on this device.\n\n${
+            (error as Error).message
+          }`,
+        ),
+    });
+
+    navigation.navigate('BookingConfirmation', {booking});
+  }, [navigation, params, save, selection.selectedSeats, selection.total]);
 
   const subtitle = [formatLongDate(params.isoDate), `${params.time} ${params.hall}`]
     .filter(Boolean)

@@ -1,4 +1,5 @@
 import type {NavigatorScreenParams} from '@react-navigation/native';
+import type {Booking} from '@modules/booking/types';
 
 export type TabParamList = {
   Dashboard: undefined;
@@ -13,6 +14,7 @@ export type RootStackParamList = {
   Search: undefined;
   Showtime: {movieId: number; title: string; releaseDate?: string};
   SeatMapping: {title: string; isoDate: string; time: string; hall: string};
+  BookingConfirmation: {booking: Booking};
   Trailer: {videoKey: string; title: string};
 };
 

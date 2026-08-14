@@ -2,6 +2,7 @@ import React from 'react';
 import {StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
+import {MyBookingsScreen} from '@modules/booking/screens/MyBookingsScreen';
 import {WatchScreen} from '@modules/movies/screens/WatchScreen';
 import {PlaceholderScreen} from '@shared/components/PlaceholderScreen';
 import {colors, fonts} from '@theme';
@@ -24,9 +25,57 @@ const LABELS: Record<keyof TabParamList, string> = {
 };
 
 // Declared at module scope so the tabs are not remounted on every render.
-const DashboardScreen = () => <PlaceholderScreen title="Dashboard" />;
-const MediaLibraryScreen = () => <PlaceholderScreen title="Media Library" />;
-const MoreScreen = () => <PlaceholderScreen title="More" />;
+const DashboardScreen = () => (
+  <PlaceholderScreen
+    title="Dashboard"
+    icon="stats-chart"
+    headline="Your cinema at a glance"
+    description="The dashboard will bring together what you have booked and what is worth watching next."
+    highlights={[
+      {
+        icon: 'ticket-outline',
+        label: 'Upcoming screenings',
+        description: 'Your next booking, with hall and seat numbers.',
+      },
+      {
+        icon: 'trending-up-outline',
+        label: 'Trending this week',
+        description: 'The titles filling seats near you right now.',
+      },
+      {
+        icon: 'pricetag-outline',
+        label: 'Offers',
+        description: 'Bonus points and discounts on selected showtimes.',
+      },
+    ]}
+  />
+);
+
+const MediaLibraryScreen = () => (
+  <PlaceholderScreen
+    title="Media Library"
+    icon="albums"
+    headline="Everything you save, in one place"
+    description="Build a watchlist as you browse, and keep the trailers you liked close at hand."
+    highlights={[
+      {
+        icon: 'bookmark-outline',
+        label: 'Watchlist',
+        description: 'Save any movie from its detail screen.',
+      },
+      {
+        icon: 'download-outline',
+        label: 'Saved trailers',
+        description: 'Rewatch trailers without hunting for them again.',
+      },
+      {
+        icon: 'time-outline',
+        label: 'Recently viewed',
+        description: 'Pick up wherever you left off browsing.',
+      },
+    ]}
+  />
+);
 
 export const TabNavigator: React.FC = () => (
   <Tab.Navigator
@@ -47,7 +96,7 @@ export const TabNavigator: React.FC = () => (
     <Tab.Screen name="Dashboard" component={DashboardScreen} />
     <Tab.Screen name="Watch" component={WatchScreen} />
     <Tab.Screen name="MediaLibrary" component={MediaLibraryScreen} />
-    <Tab.Screen name="More" component={MoreScreen} />
+    <Tab.Screen name="More" component={MyBookingsScreen} />
   </Tab.Navigator>
 );
 
