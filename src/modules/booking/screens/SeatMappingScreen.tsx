@@ -1,23 +1,23 @@
-import React, {useCallback, useState} from 'react';
-import {Alert, ScrollView, StyleSheet, View} from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import React, { useCallback, useState } from 'react';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import type {
   NativeStackNavigationProp,
   NativeStackScreenProps,
 } from '@react-navigation/native-stack';
-import {Screen} from '@shared/components';
-import {formatLongDate} from '@shared/utils/date';
-import {spacing} from '@theme';
-import type {RootStackParamList} from '@navigation/types';
-import {ScreenHeader} from '@modules/movies/components/ScreenHeader';
-import {ScreenIndicator} from '../components/ScreenIndicator';
-import {SeatGrid} from '../components/SeatGrid';
-import {SeatLegend} from '../components/SeatLegend';
-import {SelectionBar} from '../components/SelectionBar';
-import {ZoomControls} from '../components/ZoomControls';
-import {useSeatSelection} from '../hooks/useSeatSelection';
-import {useSaveBooking, useTakenSeatIds} from '../hooks/useBookings';
-import {createBooking} from '../storage/bookingsStorage';
+import { Screen } from '@shared/components';
+import { formatLongDate } from '@shared/utils/date';
+import { spacing } from '@theme';
+import type { RootStackParamList } from '@navigation/types';
+import { ScreenHeader } from '@modules/movies/components/ScreenHeader';
+import { ScreenIndicator } from '../components/ScreenIndicator';
+import { SeatGrid } from '../components/SeatGrid';
+import { SeatLegend } from '../components/SeatLegend';
+import { SelectionBar } from '../components/SelectionBar';
+import { ZoomControls } from '../components/ZoomControls';
+import { useSeatSelection } from '../hooks/useSeatSelection';
+import { useSaveBooking, useTakenSeatIds } from '../hooks/useBookings';
+import { createBooking } from '../storage/bookingsStorage';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SeatMapping'>;
 type Nav = NativeStackNavigationProp<RootStackParamList>;
@@ -28,7 +28,7 @@ const DEFAULT_ZOOM = 1;
 /** Step 2 of booking. UI only — no booking request is made. */
 export const SeatMappingScreen: React.FC = () => {
   const navigation = useNavigation<Nav>();
-  const {params} = useRoute<Props['route']>();
+  const { params } = useRoute<Props['route']>();
   const takenIds = useTakenSeatIds({
     movieTitle: params.title,
     isoDate: params.isoDate,
@@ -49,18 +49,16 @@ export const SeatMappingScreen: React.FC = () => {
       total: selection.total,
     });
 
-    // Persist first so the ticket exists even if the app dies on this screen.
     save.mutate(booking, {
       onError: error =>
         Alert.alert(
           'Booking not saved',
-          `Your seats are confirmed, but the ticket could not be stored on this device.\n\n${
-            (error as Error).message
+          `Your seats are confirmed, but the ticket could not be stored on this device.\n\n${(error as Error).message
           }`,
         ),
     });
 
-    navigation.navigate('BookingConfirmation', {booking});
+    navigation.navigate('BookingConfirmation', { booking });
   }, [navigation, params, save, selection.selectedSeats, selection.total]);
 
   const subtitle = [formatLongDate(params.isoDate), `${params.time} ${params.hall}`]
@@ -113,6 +111,6 @@ export const SeatMappingScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  hall: {paddingHorizontal: spacing.xl, paddingBottom: spacing.md},
-  spacer: {height: spacing.lg},
+  hall: { paddingHorizontal: spacing.xl, paddingBottom: spacing.md },
+  spacer: { height: spacing.lg },
 });

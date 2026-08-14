@@ -1,12 +1,11 @@
-import {useMemo} from 'react';
-import {keepPreviousData, useQuery} from '@tanstack/react-query';
-import {useDebouncedValue} from '@shared/hooks/useDebouncedValue';
-import {fetchGenres, searchMovies} from '../api/moviesApi';
-import {movieKeys} from '../api/queryKeys';
+import { useMemo } from 'react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useDebouncedValue } from '@shared/hooks/useDebouncedValue';
+import { fetchGenres, searchMovies } from '../api/moviesApi';
+import { movieKeys } from '../api/queryKeys';
 
 const MIN_QUERY_LENGTH = 2;
 
-/** Debounced search; idle until the user types at least two characters. */
 export const useMovieSearch = (rawQuery: string) => {
   const query = useDebouncedValue(rawQuery.trim(), 400);
   const enabled = query.length >= MIN_QUERY_LENGTH;
@@ -27,9 +26,8 @@ export const useMovieSearch = (rawQuery: string) => {
   };
 };
 
-/** Genre id -> name lookup, used to label search results. */
 export const useGenreMap = () => {
-  const {data} = useQuery({
+  const { data } = useQuery({
     queryKey: movieKeys.genres(),
     queryFn: fetchGenres,
     staleTime: 24 * 60 * 60 * 1000,

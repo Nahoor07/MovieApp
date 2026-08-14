@@ -1,6 +1,6 @@
-import {useQuery} from '@tanstack/react-query';
-import {fetchMovieDetail, fetchMovieImages} from '../api/moviesApi';
-import {movieKeys} from '../api/queryKeys';
+import { useQuery } from '@tanstack/react-query';
+import { fetchMovieDetail, fetchMovieImages } from '../api/moviesApi';
+import { movieKeys } from '../api/queryKeys';
 
 export const useMovieDetail = (movieId: number) =>
   useQuery({
@@ -9,10 +9,7 @@ export const useMovieDetail = (movieId: number) =>
     enabled: Number.isFinite(movieId),
   });
 
-/**
- * Artwork for the detail hero. Falls back to the widest backdrop available
- * so the header still renders when the movie has no curated image.
- */
+
 export const useMovieImages = (movieId: number) =>
   useQuery({
     queryKey: movieKeys.images(movieId),

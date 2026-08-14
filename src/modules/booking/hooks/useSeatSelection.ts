@@ -1,18 +1,15 @@
-import {useCallback, useMemo, useState} from 'react';
-import {buildSeatLayout} from '../data/seatLayout';
-import type {Seat} from '../types';
+import { useCallback, useMemo, useState } from 'react';
+import { buildSeatLayout } from '../data/seatLayout';
+import type { Seat } from '../types';
 
 const MAX_SEATS = 8;
 
-/**
- * Seat selection state for one showing. Seats already booked on this device
- * are folded into the layout as unavailable, so they cannot be picked twice.
- */
+
 export const useSeatSelection = (takenIds: Set<string> = new Set()) => {
   const seats = useMemo(
     () =>
       buildSeatLayout().map(seat =>
-        takenIds.has(seat.id) ? {...seat, status: 'unavailable' as const} : seat,
+        takenIds.has(seat.id) ? { ...seat, status: 'unavailable' as const } : seat,
       ),
     [takenIds],
   );
@@ -37,8 +34,6 @@ export const useSeatSelection = (takenIds: Set<string> = new Set()) => {
 
   const clear = useCallback(() => setSelectedIds([]), []);
 
-  // Coming back from a confirmed booking, the seats just bought are now taken;
-  // drop them from the selection instead of leaving them highlighted.
   const activeIds = useMemo(
     () => selectedIds.filter(id => !takenIds.has(id)),
     [selectedIds, takenIds],

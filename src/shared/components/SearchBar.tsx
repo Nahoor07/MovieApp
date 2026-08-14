@@ -1,7 +1,7 @@
 import React from 'react';
-import {Pressable, StyleSheet, TextInput, View} from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {colors, fonts, radius, spacing} from '@theme';
+import { colors, fonts, radius, spacing } from '@theme';
 
 type Props = {
   value: string;
@@ -36,7 +36,6 @@ export const SearchBar: React.FC<Props> = ({
     />
     <Pressable
       accessibilityRole="button"
-      // What the button does depends on the field, so the label follows it.
       accessibilityLabel={value ? 'Clear search' : 'Close search'}
       onPress={onCancel}
       hitSlop={10}>

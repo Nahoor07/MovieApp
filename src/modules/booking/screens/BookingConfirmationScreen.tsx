@@ -1,30 +1,26 @@
-import React, {useCallback, useEffect, useRef} from 'react';
-import {Animated, Easing, ScrollView, StyleSheet, View} from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
+import React, { useCallback, useEffect, useRef } from 'react';
+import { Animated, Easing, ScrollView, StyleSheet, View } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import type {
   NativeStackNavigationProp,
   NativeStackScreenProps,
 } from '@react-navigation/native-stack';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {AppText, Button, Screen} from '@shared/components';
-import {formatLongDate} from '@shared/utils/date';
-import {colors, radius, spacing} from '@theme';
-import type {RootStackParamList} from '@navigation/types';
+import { AppText, Button, Screen } from '@shared/components';
+import { formatLongDate } from '@shared/utils/date';
+import { colors, radius, spacing } from '@theme';
+import type { RootStackParamList } from '@navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'BookingConfirmation'>;
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
-const seatLabel = (seat: {row: number; column: number}) =>
+const seatLabel = (seat: { row: number; column: number }) =>
   `${seat.column} / ${seat.row} row`;
 
-/**
- * Step 3 of booking: an animated confirmation of the (mock) purchase.
- * The badge springs in, two rings pulse out of it, then the ticket and the
- * actions stagger up behind it.
- */
+
 export const BookingConfirmationScreen: React.FC = () => {
   const navigation = useNavigation<Nav>();
-  const {params} = useRoute<Props['route']>();
+  const { params } = useRoute<Props['route']>();
   const {
     movieTitle,
     isoDate,
@@ -123,10 +119,10 @@ export const BookingConfirmationScreen: React.FC = () => {
               styles.badge,
               {
                 opacity: badge,
-                transform: [{scale: badge}],
+                transform: [{ scale: badge }],
               },
             ]}>
-            <Animated.View style={{transform: [{scale: check}], opacity: check}}>
+            <Animated.View style={{ transform: [{ scale: check }], opacity: check }}>
               <Icon name="checkmark" size={44} color={colors.textInverse} />
             </Animated.View>
           </Animated.View>
@@ -260,7 +256,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  heading: {textAlign: 'center'},
+  heading: { textAlign: 'center' },
   subheading: {
     textAlign: 'center',
     marginTop: spacing.sm,
@@ -273,14 +269,14 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: colors.headerBackground,
   },
-  showLine: {marginTop: spacing.xs, color: colors.primary},
+  showLine: { marginTop: spacing.xs, color: colors.primary },
   dashed: {
     borderBottomWidth: 1,
     borderStyle: 'dashed',
     borderColor: colors.border,
     marginVertical: spacing.lg,
   },
-  seatRow: {flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.sm},
+  seatRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.sm },
   seatTag: {
     backgroundColor: colors.surface,
     borderRadius: radius.md,
@@ -289,9 +285,9 @@ const styles = StyleSheet.create({
     marginRight: spacing.sm,
     marginBottom: spacing.sm,
   },
-  metaRow: {flexDirection: 'row', justifyContent: 'space-between'},
-  metaRight: {alignItems: 'flex-end'},
-  metaValue: {marginTop: 2},
-  footer: {paddingHorizontal: spacing.xl, paddingBottom: spacing.xl},
-  secondary: {marginTop: spacing.md},
+  metaRow: { flexDirection: 'row', justifyContent: 'space-between' },
+  metaRight: { alignItems: 'flex-end' },
+  metaValue: { marginTop: 2 },
+  footer: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xl },
+  secondary: { marginTop: spacing.md },
 });

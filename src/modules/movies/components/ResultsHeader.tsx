@@ -1,16 +1,15 @@
 import React from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {AppText} from '@shared/components';
-import {colors, spacing} from '@theme';
+import { AppText } from '@shared/components';
+import { colors, spacing } from '@theme';
 
 type Props = {
   count: number;
   onBack: () => void;
 };
 
-/** Header shown once a search is submitted: "N Results Found". */
-export const ResultsHeader: React.FC<Props> = ({count, onBack}) => (
+export const ResultsHeader: React.FC<Props> = ({ count, onBack }) => (
   <View style={styles.container}>
     <Pressable
       accessibilityRole="button"
@@ -32,5 +31,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.lg,
   },
-  back: {marginRight: spacing.md},
+  back: { marginRight: spacing.md },
 });

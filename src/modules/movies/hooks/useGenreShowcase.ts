@@ -1,8 +1,7 @@
-import {useQuery} from '@tanstack/react-query';
-import {discoverByGenre, fetchGenres} from '../api/moviesApi';
-import {movieKeys} from '../api/queryKeys';
+import { useQuery } from '@tanstack/react-query';
+import { discoverByGenre, fetchGenres } from '../api/moviesApi';
+import { movieKeys } from '../api/queryKeys';
 
-/** How many category tiles the search landing screen shows. */
 const TILE_COUNT = 10;
 
 export type GenreTile = {
@@ -11,10 +10,7 @@ export type GenreTile = {
   backdropPath: string | null;
 };
 
-/**
- * TMDb genres carry no artwork, so each tile borrows the backdrop of a popular
- * movie in that genre — one request per tile, cached for a day.
- */
+
 export const useGenreShowcase = () =>
   useQuery({
     queryKey: movieKeys.genreShowcase(),
@@ -31,8 +27,7 @@ export const useGenreShowcase = () =>
               backdropPath: movies[0]?.backdrop_path ?? null,
             };
           } catch {
-            // A missing tile image must not fail the whole grid.
-            return {id: genre.id, name: genre.name, backdropPath: null};
+            return { id: genre.id, name: genre.name, backdropPath: null };
           }
         }),
       );

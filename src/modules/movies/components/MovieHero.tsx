@@ -1,12 +1,12 @@
 import React from 'react';
-import {Image, Pressable, StyleSheet, View} from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import LinearGradient from 'react-native-linear-gradient';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {AppText, Button, PosterImage} from '@shared/components';
-import {buildImageUrl} from '@shared/utils/image';
-import {formatReleaseLine} from '@shared/utils/date';
-import {colors, spacing} from '@theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppText, Button, PosterImage } from '@shared/components';
+import { buildImageUrl } from '@shared/utils/image';
+import { formatReleaseLine } from '@shared/utils/date';
+import { colors, spacing } from '@theme';
 
 type Props = {
   title: string;
@@ -20,7 +20,6 @@ type Props = {
   trailerDisabled?: boolean;
 };
 
-/** Full-bleed hero for the detail screen: artwork, logo/title and the two CTAs. */
 export const MovieHero: React.FC<Props> = ({
   title,
   backdropPath,
@@ -32,12 +31,11 @@ export const MovieHero: React.FC<Props> = ({
   trailerLoading = false,
   trailerDisabled = false,
 }) => {
-  // The hero runs edge-to-edge, so the back row needs the inset itself.
   const insets = useSafeAreaInsets();
   const logoUri = buildImageUrl(logoPath, 'w500');
 
   return (
-    <View style={[styles.container, {paddingTop: insets.top}]}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
       <PosterImage
         uri={buildImageUrl(backdropPath, 'w780')}
         style={StyleSheet.absoluteFillObject}
@@ -61,10 +59,9 @@ export const MovieHero: React.FC<Props> = ({
       </Pressable>
 
       <View style={styles.body}>
-        {/* The design shows the movie's logo artwork; text is the fallback. */}
         {logoUri ? (
           <Image
-            source={{uri: logoUri}}
+            source={{ uri: logoUri }}
             style={styles.logo}
             resizeMode="contain"
             accessibilityLabel={title}
@@ -104,7 +101,7 @@ export const MovieHero: React.FC<Props> = ({
 };
 
 const styles = StyleSheet.create({
-  container: {minHeight: 500, justifyContent: 'flex-start'},
+  container: { minHeight: 500, justifyContent: 'flex-start' },
   backRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -118,8 +115,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.xxl,
   },
-  logo: {width: 220, height: 70, marginBottom: spacing.md},
-  titleFallback: {textAlign: 'center', marginBottom: spacing.md},
-  date: {textAlign: 'center', marginBottom: spacing.xl},
-  cta: {marginTop: spacing.md, width: 216},
+  logo: { width: 220, height: 70, marginBottom: spacing.md },
+  titleFallback: { textAlign: 'center', marginBottom: spacing.md },
+  date: { textAlign: 'center', marginBottom: spacing.xl },
+  cta: { marginTop: spacing.md, width: 216 },
 });

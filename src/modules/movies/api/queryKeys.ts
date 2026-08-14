@@ -1,4 +1,3 @@
-/** Centralised cache keys so invalidation stays predictable. */
 export const movieKeys = {
   all: ['movies'] as const,
   upcoming: () => [...movieKeys.all, 'upcoming'] as const,

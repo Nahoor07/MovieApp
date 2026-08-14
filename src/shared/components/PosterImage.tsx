@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {colors} from '@theme';
+import { colors } from '@theme';
 
 type Props = {
   uri?: string;
@@ -16,7 +16,6 @@ type Props = {
   resizeMode?: 'cover' | 'contain';
 };
 
-/** Image with loading + missing-artwork fallback, used by every media tile. */
 export const PosterImage: React.FC<Props> = ({
   uri,
   style,
@@ -36,7 +35,7 @@ export const PosterImage: React.FC<Props> = ({
   return (
     <View style={style}>
       <Image
-        source={{uri}}
+        source={{ uri }}
         resizeMode={resizeMode}
         style={StyleSheet.absoluteFill}
         onLoadEnd={() => setLoading(false)}
@@ -60,5 +59,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  center: {alignItems: 'center', justifyContent: 'center'},
+  center: { alignItems: 'center', justifyContent: 'center' },
 });

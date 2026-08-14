@@ -1,7 +1,7 @@
-import React, {useCallback, useState} from 'react';
-import {FlatList, Keyboard, StyleSheet, View} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import React, { useCallback, useState } from 'react';
+import { FlatList, Keyboard, StyleSheet, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   AppText,
   EmptyState,
@@ -10,23 +10,17 @@ import {
   Screen,
   SearchBar,
 } from '@shared/components';
-import {colors, spacing} from '@theme';
-import type {RootStackParamList} from '@navigation/types';
-import {CategoryTile} from '../components/CategoryTile';
-import {ResultsHeader} from '../components/ResultsHeader';
-import {SearchResultRow} from '../components/SearchResultRow';
-import {useGenreMap, useMovieSearch} from '../hooks';
-import {useGenreShowcase, type GenreTile} from '../hooks/useGenreShowcase';
-import type {MovieSummary} from '../types';
+import { colors, spacing } from '@theme';
+import type { RootStackParamList } from '@navigation/types';
+import { CategoryTile } from '../components/CategoryTile';
+import { ResultsHeader } from '../components/ResultsHeader';
+import { SearchResultRow } from '../components/SearchResultRow';
+import { useGenreMap, useMovieSearch } from '../hooks';
+import { useGenreShowcase, type GenreTile } from '../hooks/useGenreShowcase';
+import type { MovieSummary } from '../types';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
-/**
- * Three states, matching the design:
- * 1. idle      -> category grid
- * 2. typing    -> "Top Results" list
- * 3. submitted -> "N Results Found" header, search bar hidden
- */
 export const SearchScreen: React.FC = () => {
   const navigation = useNavigation<Nav>();
   const [term, setTerm] = useState('');
@@ -39,12 +33,11 @@ export const SearchScreen: React.FC = () => {
   const openDetail = useCallback(
     (movie: MovieSummary) => {
       Keyboard.dismiss();
-      navigation.navigate('MovieDetail', {movieId: movie.id, title: movie.title});
+      navigation.navigate('MovieDetail', { movieId: movie.id, title: movie.title });
     },
     [navigation],
   );
 
-  /** First press clears a typed query; on an empty field it leaves search. */
   const onCancel = useCallback(() => {
     setSubmitted(false);
     if (term.length > 0) {
@@ -71,7 +64,7 @@ export const SearchScreen: React.FC = () => {
   );
 
   const renderResult = useCallback(
-    ({item}: {item: MovieSummary}) => (
+    ({ item }: { item: MovieSummary }) => (
       <SearchResultRow
         movie={item}
         genreLabel={genreLabelFor(item)}
@@ -99,7 +92,7 @@ export const SearchScreen: React.FC = () => {
         contentContainerStyle={styles.grid}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        renderItem={({item}) => (
+        renderItem={({ item }) => (
           <CategoryTile tile={item} onPress={onTilePress} />
         )}
       />
@@ -174,10 +167,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.lg,
   },
-  grid: {padding: spacing.xl, paddingBottom: spacing.xxxl},
-  column: {gap: spacing.lg, marginBottom: spacing.lg},
-  list: {paddingHorizontal: spacing.xl, paddingBottom: spacing.xxxl},
-  topResults: {paddingTop: spacing.lg},
+  grid: { padding: spacing.xl, paddingBottom: spacing.xxxl },
+  column: { gap: spacing.lg, marginBottom: spacing.lg },
+  list: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xxxl },
+  topResults: { paddingTop: spacing.lg },
   divider: {
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.border,

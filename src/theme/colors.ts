@@ -1,8 +1,6 @@
 export const colors = {
   primary: '#61C3F2',
-  /** 12% primary over the canvas — badges and soft fills. */
   primarySoft: '#E4F3FC',
-  /** App canvas behind content; headers stay white. */
   background: '#F6F6FA',
   headerBackground: '#FFFFFF',
   surface: '#F2F2F6',
@@ -15,7 +13,6 @@ export const colors = {
   danger: '#E26CA5',
   black: '#000000',
 
-  /** Genre pill palette, cycled in order (matches the design). */
   genres: ['#15D2BC', '#E26CA5', '#564CA3', '#CD9D0F'],
 
   seat: {

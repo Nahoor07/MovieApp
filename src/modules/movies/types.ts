@@ -3,7 +3,6 @@ export type Genre = {
   name: string;
 };
 
-/** Shape returned by list endpoints (upcoming, search). */
 export type MovieSummary = {
   id: number;
   title: string;
@@ -15,7 +14,6 @@ export type MovieSummary = {
   genre_ids?: number[];
 };
 
-/** Shape returned by /movie/{id}. */
 export type MovieDetail = Omit<MovieSummary, 'genre_ids'> & {
   genres: Genre[];
   runtime: number | null;

@@ -8,7 +8,6 @@ export type Seat = {
   price: number;
 };
 
-/** A confirmed (mock) purchase, persisted to AsyncStorage. */
 export type Booking = {
   id: string;
   reference: string;
@@ -18,7 +17,6 @@ export type Booking = {
   hall: string;
   seats: Seat[];
   total: number;
-  /** ISO timestamp of when the booking was made. */
   createdAt: string;
 };
 

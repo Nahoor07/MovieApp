@@ -7,25 +7,21 @@ import type {
   PaginatedResponse,
 } from '../types';
 
-/**
- * Bundled demo catalogue used when TMDb is unreachable or no API key is set,
- * so every screen still renders its real layout instead of an error state.
- * Image paths point at TMDb's CDN, which needs no key.
- */
+
 
 export const STATIC_GENRES: Genre[] = [
-  {id: 28, name: 'Action'},
-  {id: 12, name: 'Adventure'},
-  {id: 16, name: 'Animation'},
-  {id: 35, name: 'Comedy'},
-  {id: 80, name: 'Crime'},
-  {id: 18, name: 'Drama'},
-  {id: 14, name: 'Fantasy'},
-  {id: 27, name: 'Horror'},
-  {id: 878, name: 'Science Fiction'},
-  {id: 53, name: 'Thriller'},
-  {id: 10751, name: 'Family'},
-  {id: 10752, name: 'War'},
+  { id: 28, name: 'Action' },
+  { id: 12, name: 'Adventure' },
+  { id: 16, name: 'Animation' },
+  { id: 35, name: 'Comedy' },
+  { id: 80, name: 'Crime' },
+  { id: 18, name: 'Drama' },
+  { id: 14, name: 'Fantasy' },
+  { id: 27, name: 'Horror' },
+  { id: 878, name: 'Science Fiction' },
+  { id: 53, name: 'Thriller' },
+  { id: 10751, name: 'Family' },
+  { id: 10752, name: 'War' },
 ];
 
 type StaticMovie = MovieSummary & {
@@ -243,7 +239,7 @@ export const staticSearchMovies = (query: string, page = 1) => {
 
 export const staticMovieDetail = (movieId: number): MovieDetail => {
   const movie = findMovie(movieId);
-  const {genre_ids: genreIds, ...summary} = toSummary(movie);
+  const { genre_ids: genreIds, ...summary } = toSummary(movie);
 
   return {
     ...summary,
@@ -277,28 +273,27 @@ export const staticMovieImages = (movieId: number): MovieImagesResponse => {
     id: movie.id,
     backdrops: movie.backdrop_path
       ? [
-          {
-            file_path: movie.backdrop_path,
-            width: 1920,
-            height: 1080,
-            aspect_ratio: 16 / 9,
-          },
-        ]
+        {
+          file_path: movie.backdrop_path,
+          width: 1920,
+          height: 1080,
+          aspect_ratio: 16 / 9,
+        },
+      ]
       : [],
     posters: movie.poster_path
       ? [
-          {
-            file_path: movie.poster_path,
-            width: 1000,
-            height: 1500,
-            aspect_ratio: 2 / 3,
-          },
-        ]
+        {
+          file_path: movie.poster_path,
+          width: 1000,
+          height: 1500,
+          aspect_ratio: 2 / 3,
+        },
+      ]
       : [],
     logos: [],
   };
 };
 
-/** Artwork for the category tiles — first catalogue movie in each genre. */
 export const staticDiscoverByGenre = (genreId: number): MovieSummary[] =>
   STATIC_MOVIES.filter(movie => movie.genre_ids?.includes(genreId));

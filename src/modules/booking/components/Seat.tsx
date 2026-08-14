@@ -1,7 +1,7 @@
-import React, {useEffect, useRef} from 'react';
-import {Animated, Pressable, StyleSheet, View} from 'react-native';
-import {colors} from '@theme';
-import type {SeatStatus} from '../types';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { colors } from '@theme';
+import type { SeatStatus } from '../types';
 
 export const seatColor = (status: SeatStatus, selected: boolean): string => {
   if (selected) {
@@ -25,10 +25,7 @@ type Props = {
   label?: string;
 };
 
-/**
- * A single seat. The design draws a rounded cushion with a thin base bar, so
- * it is two stacked views rather than a plain square.
- */
+
 export const SeatView: React.FC<Props> = ({
   status,
   selected,
@@ -41,7 +38,6 @@ export const SeatView: React.FC<Props> = ({
   const pop = useRef(new Animated.Value(1)).current;
   const mounted = useRef(false);
 
-  // Picking a seat pops it, so the tap reads as "taken" before checkout.
   useEffect(() => {
     if (!mounted.current) {
       mounted.current = true;
@@ -70,20 +66,20 @@ export const SeatView: React.FC<Props> = ({
       disabled={disabled}
       onPress={onPress}
       accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityState={onPress ? {selected, disabled} : undefined}
+      accessibilityState={onPress ? { selected, disabled } : undefined}
       accessibilityLabel={label}
-      style={{width: size, height: size}}>
-      <Animated.View style={[styles.wrapper, {transform: [{scale: pop}]}]}>
+      style={{ width: size, height: size }}>
+      <Animated.View style={[styles.wrapper, { transform: [{ scale: pop }] }]}>
         <View
           style={[
             styles.cushion,
-            {backgroundColor: color, height: size * 0.72, borderRadius: size * 0.22},
+            { backgroundColor: color, height: size * 0.72, borderRadius: size * 0.22 },
           ]}
         />
         <View
           style={[
             styles.base,
-            {backgroundColor: color, height: size * 0.16, borderRadius: size * 0.08},
+            { backgroundColor: color, height: size * 0.16, borderRadius: size * 0.08 },
           ]}
         />
       </Animated.View>
@@ -92,7 +88,7 @@ export const SeatView: React.FC<Props> = ({
 };
 
 const styles = StyleSheet.create({
-  wrapper: {flex: 1, justifyContent: 'space-between'},
-  cushion: {width: '100%'},
-  base: {width: '78%', alignSelf: 'center'},
+  wrapper: { flex: 1, justifyContent: 'space-between' },
+  cushion: { width: '100%' },
+  base: { width: '78%', alignSelf: 'center' },
 });

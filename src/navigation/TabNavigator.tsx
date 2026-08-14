@@ -1,12 +1,12 @@
 import React from 'react';
-import {StyleSheet} from 'react-native';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import { StyleSheet } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {MyBookingsScreen} from '@modules/booking/screens/MyBookingsScreen';
-import {WatchScreen} from '@modules/movies/screens/WatchScreen';
-import {PlaceholderScreen} from '@shared/components/PlaceholderScreen';
-import {colors, fonts} from '@theme';
-import type {TabParamList} from './types';
+import { MyBookingsScreen } from '@modules/booking/screens/MyBookingsScreen';
+import { WatchScreen } from '@modules/movies/screens/WatchScreen';
+import { PlaceholderScreen } from '@shared/components/PlaceholderScreen';
+import { colors, fonts } from '@theme';
+import type { TabParamList } from './types';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
@@ -24,7 +24,6 @@ const LABELS: Record<keyof TabParamList, string> = {
   More: 'More',
 };
 
-// Declared at module scope so the tabs are not remounted on every render.
 const DashboardScreen = () => (
   <PlaceholderScreen
     title="Dashboard"
@@ -80,7 +79,7 @@ const MediaLibraryScreen = () => (
 export const TabNavigator: React.FC = () => (
   <Tab.Navigator
     initialRouteName="Watch"
-    screenOptions={({route}) => ({
+    screenOptions={({ route }) => ({
       headerShown: false,
       tabBarActiveTintColor: colors.textInverse,
       tabBarInactiveTintColor: '#827D88',
@@ -88,8 +87,7 @@ export const TabNavigator: React.FC = () => (
       tabBarItemStyle: styles.item,
       tabBarLabelStyle: styles.label,
       tabBarLabel: LABELS[route.name],
-      // eslint-disable-next-line react/no-unstable-nested-components -- required by the navigator API
-      tabBarIcon: ({color}) => (
+      tabBarIcon: ({ color }) => (
         <Icon name={ICONS[route.name]} color={color} size={22} />
       ),
     })}>
@@ -106,11 +104,10 @@ const styles = StyleSheet.create({
     borderTopWidth: 0,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    // Height is left to the navigator so the home-indicator inset is respected.
     paddingTop: 12,
     paddingBottom: 8,
     elevation: 0,
   },
-  item: {paddingTop: 4},
-  label: {fontFamily: fonts.medium, fontSize: 10, marginTop: 4},
+  item: { paddingTop: 4 },
+  label: { fontFamily: fonts.medium, fontSize: 10, marginTop: 4 },
 });

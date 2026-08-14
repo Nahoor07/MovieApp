@@ -1,8 +1,8 @@
 import React from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {AppText} from '@shared/components';
-import {colors, spacing} from '@theme';
+import { AppText } from '@shared/components';
+import { colors, spacing } from '@theme';
 
 type Props = {
   title: string;
@@ -11,11 +11,9 @@ type Props = {
   actionIcon?: string;
   onActionPress?: () => void;
   actionLabel?: string;
-  /** Centred title (detail/booking) vs. large left title (Watch). */
   centered?: boolean;
 };
 
-/** Shared white header: optional back arrow, title, optional trailing action. */
 export const ScreenHeader: React.FC<Props> = ({
   title,
   subtitle,
@@ -53,7 +51,6 @@ export const ScreenHeader: React.FC<Props> = ({
           <Icon name="search" size={22} color={colors.textPrimary} />
         </Pressable>
       ) : (
-        // Keeps a centred title optically centred against the back arrow.
         centered && onBack && <View style={styles.spacer} />
       )}
     </View>
@@ -73,10 +70,10 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: spacing.lg,
   },
-  row: {flexDirection: 'row', alignItems: 'center'},
-  back: {marginRight: spacing.sm},
-  leftTitle: {flex: 1},
-  centerTitle: {flex: 1, alignItems: 'center'},
-  spacer: {width: 26},
-  subtitle: {textAlign: 'center', marginTop: spacing.xs},
+  row: { flexDirection: 'row', alignItems: 'center' },
+  back: { marginRight: spacing.sm },
+  leftTitle: { flex: 1 },
+  centerTitle: { flex: 1, alignItems: 'center' },
+  spacer: { width: 26 },
+  subtitle: { textAlign: 'center', marginTop: spacing.xs },
 });

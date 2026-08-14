@@ -1,13 +1,13 @@
 import React from 'react';
-import {ScrollView, StyleSheet, View} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import type {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {colors, radius, spacing} from '@theme';
-import type {TabParamList} from '@navigation/types';
-import {AppText} from './AppText';
-import {Button} from './Button';
-import {Screen} from './Screen';
+import { colors, radius, spacing } from '@theme';
+import type { TabParamList } from '@navigation/types';
+import { AppText } from './AppText';
+import { Button } from './Button';
+import { Screen } from './Screen';
 
 export type PlaceholderHighlight = {
   icon: string;
@@ -20,15 +20,10 @@ type Props = {
   icon: string;
   headline: string;
   description: string;
-  /** What this tab will do once it ships — three at most reads best. */
   highlights: PlaceholderHighlight[];
 };
 
-/**
- * Destination for tabs outside this assignment's scope. It states what the
- * section will hold and routes the user somewhere useful, rather than leaving
- * them on a dead end.
- */
+
 export const PlaceholderScreen: React.FC<Props> = ({
   title,
   icon,
@@ -134,7 +129,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     marginRight: spacing.sm,
   },
-  headline: {marginTop: spacing.lg, textAlign: 'center'},
+  headline: { marginTop: spacing.lg, textAlign: 'center' },
   description: {
     marginTop: spacing.sm,
     textAlign: 'center',
@@ -148,8 +143,8 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     marginTop: spacing.xxl,
   },
-  row: {flexDirection: 'row', alignItems: 'flex-start'},
-  rowSpacing: {marginTop: spacing.lg},
+  row: { flexDirection: 'row', alignItems: 'flex-start' },
+  rowSpacing: { marginTop: spacing.lg },
   rowIcon: {
     width: 36,
     height: 36,
@@ -159,7 +154,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: spacing.md,
   },
-  rowText: {flex: 1},
-  rowDescription: {marginTop: 2},
-  cta: {alignSelf: 'stretch', marginTop: spacing.xxl},
+  rowText: { flex: 1 },
+  rowDescription: { marginTop: 2 },
+  cta: { alignSelf: 'stretch', marginTop: spacing.xxl },
 });

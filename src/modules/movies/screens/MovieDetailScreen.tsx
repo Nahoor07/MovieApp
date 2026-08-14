@@ -1,22 +1,22 @@
-import React, {useCallback} from 'react';
-import {ScrollView, StyleSheet, View} from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import type {NativeStackNavigationProp, NativeStackScreenProps} from '@react-navigation/native-stack';
-import {AppText, ErrorState, Loader, Screen} from '@shared/components';
-import {formatRuntime} from '@shared/utils/date';
-import {colors, spacing} from '@theme';
-import type {RootStackParamList} from '@navigation/types';
-import {GenreList} from '../components/GenreList';
-import {MovieHero} from '../components/MovieHero';
-import {useMovieDetail, useMovieImages, useMovieTrailer} from '../hooks';
+import React, { useCallback } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AppText, ErrorState, Loader, Screen } from '@shared/components';
+import { formatRuntime } from '@shared/utils/date';
+import { colors, spacing } from '@theme';
+import type { RootStackParamList } from '@navigation/types';
+import { GenreList } from '../components/GenreList';
+import { MovieHero } from '../components/MovieHero';
+import { useMovieDetail, useMovieImages, useMovieTrailer } from '../hooks';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'MovieDetail'>;
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 export const MovieDetailScreen: React.FC = () => {
   const navigation = useNavigation<Nav>();
-  const {params} = useRoute<Props['route']>();
-  const {movieId, title} = params;
+  const { params } = useRoute<Props['route']>();
+  const { movieId, title } = params;
 
   const detail = useMovieDetail(movieId);
   const images = useMovieImages(movieId);
@@ -62,7 +62,6 @@ export const MovieDetailScreen: React.FC = () => {
 
   const movie = detail.data;
   const runtime = formatRuntime(movie.runtime);
-  // Prefer curated artwork from /images, fall back to the detail backdrop.
   const backdrop = images.data?.backdrop ?? movie.backdrop_path;
 
   return (
@@ -101,9 +100,8 @@ export const MovieDetailScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  // The lower half is white in the design, not the app canvas grey.
-  content: {paddingBottom: spacing.xxxl, backgroundColor: colors.headerBackground},
-  section: {paddingHorizontal: spacing.xl, paddingTop: spacing.xl},
-  overview: {marginTop: spacing.md, lineHeight: 22, color: colors.textMuted},
-  meta: {marginTop: spacing.md},
+  content: { paddingBottom: spacing.xxxl, backgroundColor: colors.headerBackground },
+  section: { paddingHorizontal: spacing.xl, paddingTop: spacing.xl },
+  overview: { marginTop: spacing.md, lineHeight: 22, color: colors.textMuted },
+  meta: { marginTop: spacing.md },
 });

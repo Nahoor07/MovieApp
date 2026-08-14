@@ -1,9 +1,8 @@
-import {useQuery} from '@tanstack/react-query';
-import {fetchMovieVideos} from '../api/moviesApi';
-import {movieKeys} from '../api/queryKeys';
-import type {MovieVideo} from '../types';
+import { useQuery } from '@tanstack/react-query';
+import { fetchMovieVideos } from '../api/moviesApi';
+import { movieKeys } from '../api/queryKeys';
+import type { MovieVideo } from '../types';
 
-/** Prefers an official YouTube trailer, then any trailer, then any teaser. */
 const pickBestTrailer = (videos: MovieVideo[]): MovieVideo | undefined => {
   const youtube = videos.filter(video => video.site === 'YouTube' && video.key);
 

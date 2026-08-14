@@ -1,6 +1,6 @@
 import React from 'react';
-import {StyleProp, Text, TextProps, TextStyle} from 'react-native';
-import {typography} from '@theme';
+import { StyleProp, Text, TextProps, TextStyle } from 'react-native';
+import { typography } from '@theme';
 
 type Variant = keyof typeof typography;
 
@@ -10,7 +10,6 @@ type Props = TextProps & {
   style?: StyleProp<TextStyle>;
 };
 
-/** Single text primitive so type styles stay consistent across screens. */
 export const AppText: React.FC<Props> = ({
   variant = 'body',
   color,
@@ -18,7 +17,7 @@ export const AppText: React.FC<Props> = ({
   children,
   ...rest
 }) => (
-  <Text {...rest} style={[typography[variant], color ? {color} : null, style]}>
+  <Text {...rest} style={[typography[variant], color ? { color } : null, style]}>
     {children}
   </Text>
 );

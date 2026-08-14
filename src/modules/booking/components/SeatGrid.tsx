@@ -1,10 +1,10 @@
 import React from 'react';
-import {StyleSheet, View} from 'react-native';
-import {AppText} from '@shared/components';
-import {spacing} from '@theme';
-import {SEAT_GROUPS, SEATS_PER_ROW} from '../data/seatLayout';
-import {SeatView} from './Seat';
-import type {Seat} from '../types';
+import { StyleSheet, View } from 'react-native';
+import { AppText } from '@shared/components';
+import { spacing } from '@theme';
+import { SEAT_GROUPS, SEATS_PER_ROW } from '../data/seatLayout';
+import { SeatView } from './Seat';
+import type { Seat } from '../types';
 
 type Props = {
   seats: Seat[];
@@ -13,7 +13,6 @@ type Props = {
   seatSize: number;
 };
 
-/** Splits a row into the design's three blocks separated by aisles. */
 const toGroups = (rowSeats: Seat[]): Seat[][] => {
   const groups: Seat[][] = [];
   let cursor = 0;
@@ -24,7 +23,6 @@ const toGroups = (rowSeats: Seat[]): Seat[][] => {
   return groups;
 };
 
-/** Static hall map. Selection is local UI state — nothing is booked. */
 export const SeatGrid: React.FC<Props> = ({
   seats,
   selectedIds,
@@ -36,14 +34,14 @@ export const SeatGrid: React.FC<Props> = ({
 
   return (
     <View>
-      {Array.from({length: rows}, (_, rowIndex) => {
+      {Array.from({ length: rows }, (_, rowIndex) => {
         const rowSeats = seats.slice(
           rowIndex * SEATS_PER_ROW,
           (rowIndex + 1) * SEATS_PER_ROW,
         );
 
         return (
-          <View key={rowIndex} style={[styles.row, {marginBottom: gap}]}>
+          <View key={rowIndex} style={[styles.row, { marginBottom: gap }]}>
             <AppText variant="caption" style={styles.rowLabel}>
               {rowIndex + 1}
             </AppText>
@@ -51,9 +49,9 @@ export const SeatGrid: React.FC<Props> = ({
             {toGroups(rowSeats).map((group, groupIndex) => (
               <View
                 key={groupIndex}
-                style={[styles.group, {marginRight: seatSize}]}>
+                style={[styles.group, { marginRight: seatSize }]}>
                 {group.map(seat => (
-                  <View key={seat.id} style={{marginRight: gap}}>
+                  <View key={seat.id} style={{ marginRight: gap }}>
                     <SeatView
                       status={seat.status}
                       selected={selectedIds.has(seat.id)}
@@ -73,7 +71,7 @@ export const SeatGrid: React.FC<Props> = ({
 };
 
 const styles = StyleSheet.create({
-  row: {flexDirection: 'row', alignItems: 'center'},
-  rowLabel: {width: 18, textAlign: 'center', marginRight: spacing.xs},
-  group: {flexDirection: 'row'},
+  row: { flexDirection: 'row', alignItems: 'center' },
+  rowLabel: { width: 18, textAlign: 'center', marginRight: spacing.xs },
+  group: { flexDirection: 'row' },
 });

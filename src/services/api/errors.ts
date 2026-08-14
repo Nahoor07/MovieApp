@@ -1,4 +1,4 @@
-import {AxiosError} from 'axios';
+import { AxiosError } from 'axios';
 
 export class ApiError extends Error {
   readonly status?: number;
@@ -10,12 +10,11 @@ export class ApiError extends Error {
   }
 }
 
-type TmdbErrorBody = {status_message?: string};
+type TmdbErrorBody = { status_message?: string };
 
-/** Turns any axios failure into a predictable, user-presentable ApiError. */
 export const normalizeError = (error: AxiosError): ApiError => {
   if (error.response) {
-    const {status} = error.response;
+    const { status } = error.response;
     const data = error.response.data as TmdbErrorBody | undefined;
     if (status === 401) {
       return new ApiError(

@@ -1,10 +1,5 @@
 import moment from 'moment';
 
-/**
- * moment rather than Intl.DateTimeFormat: it parses "YYYY-MM-DD" in local time
- * (Date treats it as UTC and can shift the day) and needs no Intl data, which
- * older Android JSC builds ship without.
- */
 const LONG_DATE = 'MMMM D, YYYY';
 
 /** "2021-12-22" -> "In Theaters December 22, 2021" */

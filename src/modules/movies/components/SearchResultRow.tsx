@@ -1,10 +1,10 @@
 import React from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {AppText, PosterImage} from '@shared/components';
-import {buildImageUrl} from '@shared/utils/image';
-import {colors, radius, spacing} from '@theme';
-import type {MovieSummary} from '../types';
+import { AppText, PosterImage } from '@shared/components';
+import { buildImageUrl } from '@shared/utils/image';
+import { colors, radius, spacing } from '@theme';
+import type { MovieSummary } from '../types';
 
 type Props = {
   movie: MovieSummary;
@@ -12,7 +12,6 @@ type Props = {
   onPress: (movie: MovieSummary) => void;
 };
 
-/** Compact horizontal row used for search results. */
 export const SearchResultRow: React.FC<Props> = ({
   movie,
   genreLabel,
@@ -22,7 +21,7 @@ export const SearchResultRow: React.FC<Props> = ({
     accessibilityRole="button"
     accessibilityLabel={movie.title}
     onPress={() => onPress(movie)}
-    style={({pressed}) => [styles.row, pressed && styles.pressed]}>
+    style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
     <PosterImage
       uri={buildImageUrl(movie.backdrop_path ?? movie.poster_path, 'w342')}
       style={styles.thumb}
@@ -47,7 +46,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: spacing.md,
   },
-  pressed: {opacity: 0.7},
+  pressed: { opacity: 0.7 },
   thumb: {
     width: 130,
     height: 100,
@@ -55,6 +54,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: colors.surface,
   },
-  info: {flex: 1, marginHorizontal: spacing.lg},
-  genre: {marginTop: spacing.sm},
+  info: { flex: 1, marginHorizontal: spacing.lg },
+  genre: { marginTop: spacing.sm },
 });

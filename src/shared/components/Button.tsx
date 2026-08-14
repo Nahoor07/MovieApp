@@ -8,10 +8,9 @@ import {
   ViewStyle,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {colors, radius, spacing} from '@theme';
-import {AppText} from './AppText';
+import { colors, radius, spacing } from '@theme';
+import { AppText } from './AppText';
 
-/** `outlineInverse` keeps white content for outlined buttons over artwork. */
 type Variant = 'primary' | 'outline' | 'outlineInverse';
 
 type Props = {
@@ -46,10 +45,10 @@ export const Button: React.FC<Props> = ({
     <Pressable
       testID={testID}
       accessibilityRole="button"
-      accessibilityState={{disabled: isDisabled, busy: loading}}
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
       disabled={isDisabled}
       onPress={onPress}
-      style={({pressed}) => [
+      style={({ pressed }) => [
         styles.base,
         isOutline ? styles.outline : styles.primary,
         pressed && styles.pressed,
@@ -85,10 +84,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
   },
-  primary: {backgroundColor: colors.primary},
-  outline: {borderWidth: 1, borderColor: colors.primary},
-  pressed: {opacity: 0.8},
-  disabled: {opacity: 0.5},
-  content: {flexDirection: 'row', alignItems: 'center'},
-  icon: {marginRight: spacing.sm},
+  primary: { backgroundColor: colors.primary },
+  outline: { borderWidth: 1, borderColor: colors.primary },
+  pressed: { opacity: 0.8 },
+  disabled: { opacity: 0.5 },
+  content: { flexDirection: 'row', alignItems: 'center' },
+  icon: { marginRight: spacing.sm },
 });

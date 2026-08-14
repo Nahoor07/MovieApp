@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState} from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -7,29 +7,23 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import {useNavigation, useRoute} from '@react-navigation/native';
-import type {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import YoutubePlayer from 'react-native-youtube-iframe';
-import {AppText, ErrorState} from '@shared/components';
-import {colors, spacing} from '@theme';
-import type {RootStackParamList} from '@navigation/types';
+import { AppText, ErrorState } from '@shared/components';
+import { colors, spacing } from '@theme';
+import type { RootStackParamList } from '@navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Trailer'>;
 
-/**
- * Fullscreen trailer player.
- * - Starts playing automatically.
- * - Closes itself when playback ends.
- * - Can be dismissed early with the Done button.
- */
+
 export const TrailerScreen: React.FC = () => {
   const navigation = useNavigation();
-  const {params} = useRoute<Props['route']>();
-  const {width, height} = useWindowDimensions();
+  const { params } = useRoute<Props['route']>();
+  const { width, height } = useWindowDimensions();
 
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  // Guards against goBack() firing twice if 'ended' and Done race each other.
   const closed = useRef(false);
 
   const close = useCallback(() => {
@@ -66,11 +60,11 @@ export const TrailerScreen: React.FC = () => {
             width={width}
             play
             videoId={params.videoKey}
-            initialPlayerParams={{controls: true, modestbranding: true, rel: false}}
+            initialPlayerParams={{ controls: true, modestbranding: true, rel: false }}
             onReady={() => setReady(true)}
             onChangeState={onChangeState}
             onError={() => setFailed(true)}
-            webViewProps={{allowsFullscreenVideo: true}}
+            webViewProps={{ allowsFullscreenVideo: true }}
           />
           {!ready ? (
             <View style={styles.loading} pointerEvents="none">
@@ -95,9 +89,9 @@ export const TrailerScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: colors.black, justifyContent: 'center'},
-  playerWrapper: {justifyContent: 'center'},
-  loading: {...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center'},
+  container: { flex: 1, backgroundColor: colors.black, justifyContent: 'center' },
+  playerWrapper: { justifyContent: 'center' },
+  loading: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   done: {
     position: 'absolute',
     top: spacing.xxl,
